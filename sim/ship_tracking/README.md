@@ -26,7 +26,8 @@
 out=outputs/12-05-ship-tracking
 cache="$HOME/.cache/harbor-sentinel"
 tracking_python="$cache/python/bin/python"
-uv venv --python 3.12 "$cache/python"
+mkdir -p "$cache"
+[ -x "$tracking_python" ] || uv venv --python 3.12 "$cache/python"
 uv pip install --python "$tracking_python" --index-url https://download.pytorch.org/whl/cpu \
   torch==2.8.0 torchvision==0.23.0
 uv pip install --python "$tracking_python" -r src/ship_tracking/requirements.txt
