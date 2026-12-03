@@ -6,7 +6,7 @@
 
 ## 输入任务协议
 
-任务JSON必须包含 `task_id`、`vessel_id` 和 `items`。`task_version`用于技术3重排时防止旧任务覆盖新任务；`voyage_id`、`assigned_uav`、`deadline`由技术2/3提供；每个图片项支持技术1的 `frame_id`、`camera_id`、`track_id`、`captured_at`、`image`、`bbox`，以及技术6的 `upload_status`、`received_at`。
+任务JSON必须包含 `task_id`、`vessel_id` 和 `items`。`task_version`用于技术3重排时防止旧任务覆盖新任务；`voyage_id`、`assigned_uav`、`deadline`由技术2/3提供；每个图片项支持技术1的 `frame_id`、`camera_id`、`track_id`、`captured_at`、`image`、`bbox`。`upload_status`和`received_at`是图传链路附带的接收状态，不属于新的技术编号。
 
 ```json
 {
@@ -34,10 +34,10 @@
 
 - `岸端可读`：质量门控通过，交给人工复核；不是自动法定读数。
 - `需要补拍`：已收到但失焦、反光、曝光或刻度结构不足，给技术3换角度/重新对焦动作。
-- `已拍未传`：机端材料存在但岸端未收到，给技术6优先补传，不要求重复飞行。
+- `已拍未传`：机端材料存在但岸端未收到，请求图传链路优先补传，并向技术3反馈“无需重复飞行”。
 - `尚未拍摄`：逐船必拍清单缺少该部位。
 
-输出的 `report.json`包括 `task_id/task_version/vessel_id/voyage_id/part/frame_id/track_id/captured_at/received_at/status/action/reason_code/quality_score/source_image/crop_image/annotated_image`，技术3和技术6可以按任务版本和帧号幂等处理。
+输出的 `report.json`包括 `task_id/task_version/vessel_id/voyage_id/part/frame_id/track_id/captured_at/received_at/status/action/reason_code/quality_score/source_image/crop_image/annotated_image`。技术3按任务版本和帧号接收巡检结果；图传链路只负责传输文件与接收状态，不作为第五个技术模块。
 
 ## 与现有技术1的连接
 
