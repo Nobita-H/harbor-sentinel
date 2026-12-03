@@ -1,34 +1,67 @@
 # 12 月 5 日整船检测与航迹跟踪验收记录
 
+技术 3 · 武子恒。各场景均为固定视角仿真。PPT 中请按来源标注“Blender 仿真”或“Gazebo 仿真”。本次验收覆盖整船检测、同视角编号和遮挡后的换号复查，跨视角交接尚待联调。
+
+## 按分工取用
+
+在[仓库交付附件](https://github.com/Nobita-H/harbor-sentinel/releases/tag/untagged-390d7ef51630ab93ce26)中选择一份压缩包即可。附件暂存在私有仓库的发布草稿中，需要仓库写入权限。若链接变更，可在 [Releases](https://github.com/Nobita-H/harbor-sentinel/releases) 中查找“12 月 5 日整船检测与航迹跟踪”。
+
+| 使用人 | 下载 | 内容 |
+| --- | --- | --- |
+| 美工 | `art.zip` | 4K 无框图、检测截图、原片、船浪特写和带框回放，共五项。第 4 页可并排放前两图。 |
+| 文案 | `writing.zip` | 阶段进展、结果汇总、原片对照、逐帧记录、失败例和来源。独立判读结果待补。 |
+| 技术与验收 | `review.zip` | 两个 Blender 工程、三组场景的原片与回放、源码及验收记录。解压到独立目录后，从 `outputs/12-05-ship-tracking/` 查看下表。 |
+
+只需查数据时，直接打开[仿真汇总](ship-tracking/blender-reference/仿真结果汇总.csv)、[单船轨迹](ship-tracking/blender-reference/tracks.csv)、[双船事件](ship-tracking/blender-aerial/failure-events.csv)或 [Gazebo 事件](ship-tracking/gazebo/failure-events.csv)。在仓库根目录运行 `python3 sim/ship_tracking/test_delivery.py -v` 可离线核对三组数据的逐帧计数、编号及关键帧记录。
+
+## 先看检测与换号
+
+![单船第 96 帧的整船检测框](ship-tracking/blender-reference/detection-96.jpg)
+
+| 第 10 帧，拖轮编号 02 | 第 72 帧，拖轮部分可见但漏检 | 第 100 帧，拖轮编号 08 |
+| --- | --- | --- |
+| ![交会前](ship-tracking/blender-aerial/crossing-10.jpg) | ![交会遮挡](ship-tracking/blender-aerial/crossing-72.jpg) | ![分离后](ship-tracking/blender-aerial/crossing-100.jpg) |
+
+以上四图均从 Blender 仿真带框回放抽帧。拖轮连续 28 帧没有轨迹，时长约 2.33 秒。统计漏检时还需逐帧核对可见性和候选框。
+
+## 完整验收包目录
+
+| 用途 | 相对目录 | 优先查看 |
+| --- | --- | --- |
+| 单船航拍展示 | `blender-reference/` | `reference-view.png`、`ppt-detection.png`、`approach_tracked.mp4` |
+| 双船交会、漏检和换号复查 | `blender-aerial/` | `03_crossing_failure.mp4`、`failure-events.csv` |
+| Gazebo 工程基线 | `gazebo/` | `01_demo_tracked.mp4`、`02_crossing_tracked.mp4` |
+
+各目录的 `tracks.csv` 记录带编号的轨迹，`detections.csv` 记录候选框，`frame-timeline.csv` 每帧一行。按片段、相机和帧号对照原片与带框回放。帧号从 0 起算，坐标原点为画面左上角。编号只在当前片段和视角内有效。候选框未形成轨迹、可见船漏检、全遮挡分别记录。[复现步骤与素材来源](../../sim/ship_tracking/README.md)
+
 ## Gazebo 工程基线
 
-使用 Gazebo Classic 11.15.1、YOLO11s 和 ByteTrack。固定相机 CAM01 拍摄两段独立路线，均为 960 × 540、12 帧/秒、192 帧。推理输入长边为 960，检测阈值为 0.10，跟踪启用阈值为 0.25。以 `boat` 为检测类别，轨迹坐标和船框均使用全画面像素。
+Gazebo Classic 11.15.1 使用相机 CAM01 拍摄两段独立路线。每段为 960 × 540、12 帧/秒、192 帧。YOLO11s 检测 `boat` 类，输入尺寸参数为 960，检测阈值为 0.10，ByteTrack 启用轨迹的阈值为 0.25。
 
-| 片段 | 逐帧结果 |
+- `01_demo_raw.mp4` 中，两艘船在 192 帧均保持编号 1 和 2。
+- `02_crossing_raw.mp4` 中，近船 A 的编号 1 持续 192 帧。远船 B 在第 0–41 帧为编号 2，第 68–72 帧的局部框为编号 6，第 148 帧起以编号 12 恢复。
+- 核对交会原片第 41、53、72、92、117、148 帧后，第 53、117 帧记为可见船漏检，第 92 帧记为全遮挡。第 148 帧可见同一条远船换号。具体判读见 `gazebo/failure-events.csv`。
+- `03_failure_raw.mp4` 和 `03_failure_tracked.mp4` 截取交会原片第 36–171 帧，约 11.3 秒。带框画面保留原片帧号。
+
+## Blender 双船交会复查
+
+`blender-aerial/` 中的 `harbor-crossing.blend` 包含支线集装箱船 A、港作拖轮 B 和交会动画。`02_crossing_raw.mp4` 与 `02_crossing_tracked.mp4` 各 144 帧，1920 × 1080，12 帧/秒。`03_crossing_failure.mp4` 截取第 39–111 帧，保留原片帧号。可按下表定位，再对照该目录的 `failure-events.csv` 逐帧复查。
+
+| 原片帧号 | 拖轮 B 的观察结果 |
 | --- | --- |
-| `01_demo_raw.mp4` | 192 帧均有编号 1 和 2 的轨迹。输出船框和短轨迹供演示。 |
-| `02_crossing_raw.mp4` | 近船 A 的编号 1 持续 192 帧。远船 B 在第 0–41 帧为编号 2，第 68–72 帧的局部框为编号 6，自第 148 帧起以编号 12 恢复。 |
+| 43 | 整船编号 2 与局部编号 6 同时出现，记为重复框。 |
+| 59 | 船身部分遮挡，仍有编号 2。 |
+| 60–87 | 未输出拖轮轨迹。第 62、85 帧有候选框。第 72 帧仍可见驾驶舱和部分船身，但检测器只检出集装箱船，记为可见船漏检。 |
+| 88、100 | 同一拖轮在第 88 帧以编号 8 恢复，分离后第 100 帧仍为编号 8。 |
 
-按原片复查了第 41、53、72、92、117、148 帧。第 53 帧和 117 帧中 B 船还有船体可见，YOLO 只输出近船 A 的检测。第 92 帧记录为全遮挡，不纳入该例的可见船漏检判断。第 148 帧的编号 12 是同一条远船重新出现后的新编号。`failure-events.csv` 给出了帧号、相对时间、候选框数和判读备注。
+另存的双船分开航行原片和带框回放用于复查独立漏检记录。该片段在 `failure-events.csv` 中标为 `01_demo_raw`，不计入交会结果。
 
-## 文件对应关系
+## 单船迎面航拍仿真
 
-本地运行目录为 `outputs/12-05-ship-tracking/`。
+`blender-reference/` 只保留当前单船成果。`approach.blend` 内嵌船模、环境光和随时间变化的泡沫数据。`reference-view.png` 是 4K 渲染，`ppt-detection.png` 来自带框回放。`photograph.jpg` 是 Wilfredo Rodríguez 的实拍参考，单独引用时请保留[原作链接](https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_a_cargo_ship.jpg)与 [CC BY-SA 3.0 许可](https://creativecommons.org/licenses/by-sa/3.0/)。
 
-- `01_demo_raw.mp4` 和 `01_demo_tracked.mp4` 为正常演示的原片与带框回放。
-- `02_crossing_raw.mp4` 和 `02_crossing_tracked.mp4` 为独立交会样例。
-- `03_failure_raw.mp4` 和 `03_failure_tracked.mp4` 截取交会原片第 36–171 帧，片段时长约 11.3 秒。带框版保留原片帧号。
-- `tracks.csv` 每行是一条当前输出的带编号轨迹，`detections.csv` 保留检测候选框，`frame-timeline.csv` 每帧保留一行。
+`approach_raw.mp4` 与 `approach_tracked.mp4` 各 8 秒，1920 × 1080，24 帧/秒。对原片运行 YOLO11s 和 ByteTrack，输入尺寸参数为 1280，检测阈值为 0.10，启用轨迹的阈值为 0.25。
 
-## Blender 展示版
+单船在 192 帧中均保持编号 1。第 181、186、187、188 帧各多出一个候选框，均未形成第二条轨迹。结果仅描述这一段单船仿真。检测截图取自第 96 帧，对应 4.00 秒。
 
-`blender/` 中的两段原片均为 960 × 540、12 帧/秒、144 帧。使用 Blender 4.5.17 LTS 的 Cycles 渲染，将两艘保持实船比例的 CC0 船模放在同一组航线上。公开港湾 HDRI 为水面和船体提供环境光与反射，尾迹随各船航向移动。使用与 Gazebo 工程基线相同的 YOLO11s 权重和 ByteTrack 阈值重新运行。
-
-| 片段 | 逐帧结果 |
-| --- | --- |
-| `blender/01_demo_tracked.mp4` | 144 帧均有两个检测和两条轨迹，编号 1 和 2 持续到片末。第 72 帧用作 `ppt-detection.png`。 |
-| `blender/02_crossing_tracked.mp4` | 两艘船在 144 帧均保持编号 1 和 2。交会期间第 64、70、71、74、75、78 帧额外出现轨迹 5，对照原片判为重复框。 |
-
-`03_crossing_duplicate.mp4` 截取 Blender 带框回放的第 45–104 帧，保留原片帧号。`ppt-crossing.png` 对照第 39、78、110 帧。`harbor-crossing.blend` 为同组交会场景的可编辑工程，含船模、环境贴图、CAM01 和航线动画。
-
-场景使用指定航线的仿真回放。验收范围为固定视角内的整船框和局部编号，跨视角交接留在后续联调。[场景、软件和素材来源](../../sim/ship_tracking/README.md)
+`bow-detail.mp4` 在相同时间范围内固定取景，原速展示船首和两舷浪花。`compare.html` 可按部位放大实拍和仿真画面。船浪按视觉效果建模，不能据此推算实船航速或阻力。

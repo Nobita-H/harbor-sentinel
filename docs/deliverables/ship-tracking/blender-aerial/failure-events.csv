@@ -1,0 +1,10 @@
+clip,camera_id,physical_ship,frame_index,timestamp_s,event,track_id,detections_in_frame,review_note
+01_demo_raw,CAM01,A,1,0.083333,missed_visible,,1,集装箱船完整可见，YOLO 未输出对应候选框
+01_demo_raw,CAM01,A,49,4.083333,track_resumed,2,2,集装箱船以原编号 2 恢复，此后持续到片尾
+02_crossing_raw,CAM01,B,43,3.583333,duplicate_track,6,3,拖轮同时出现编号 2 的整船框和编号 6 的局部框
+02_crossing_raw,CAM01,B,59,4.916667,partial_track,2,2,拖轮出现局部遮挡，仍有编号 2
+02_crossing_raw,CAM01,B,62,5.166667,track_lost,,2,拖轮有低置信度候选框，本帧未输出拖轮轨迹
+02_crossing_raw,CAM01,B,72,6.000000,missed_visible,,1,拖轮驾驶舱和部分船身可见，YOLO 只检出近处集装箱船
+02_crossing_raw,CAM01,B,85,7.083333,track_lost,,2,拖轮重新露出，候选框尚未形成有效轨迹
+02_crossing_raw,CAM01,B,88,7.333333,id_switch,8,3,同一拖轮恢复跟踪，编号由 2 变为 8
+02_crossing_raw,CAM01,B,100,8.333333,separated,8,2,双船分离，拖轮沿用重新分配的编号 8

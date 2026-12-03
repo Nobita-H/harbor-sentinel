@@ -7,16 +7,28 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import aerial_materials
 from routes import FPS, RESOLUTION, ship_routes
 
 
 ASSETS = Path.home() / '.cache/harbor-sentinel/models'
 
 
-def add_water():
+def add_water(aerial_assets):
     paint = bpy.data.materials.new('Harbor water')
     paint.use_nodes = True
     graph = paint.node_tree
+    if aerial_assets:
+        aerial_materials.water_material(graph, aerial_assets)
+    else:
+        baseline_water_material(graph)
+    bpy.ops.mesh.primitive_plane_add(size=1800)
+    water = bpy.context.object
+    water.name = 'Water surface'
+    water.data.materials.append(paint)
+
+
+def baseline_water_material(graph):
     shader = graph.nodes.get('Principled BSDF')
     shader.inputs['Roughness'].default_value = 0.18
     shader.inputs['IOR'].default_value = 1.333
@@ -40,10 +52,6 @@ def add_water():
     bump.inputs['Distance'].default_value = 0.058
     graph.links.new(ripple.outputs['Fac'], bump.inputs['Height'])
     graph.links.new(bump.outputs['Normal'], shader.inputs['Normal'])
-    bpy.ops.mesh.primitive_plane_add(size=1800)
-    water = bpy.context.object
-    water.name = 'Water surface'
-    water.data.materials.append(paint)
 
 
 def foam_material():
@@ -104,7 +112,7 @@ def add_wake(carrier, length, paint):
     wake.data.materials.append(paint)
 
 
-def add_ship(path, label, length, draft, route, frames, foam):
+def add_ship(path, label, length, draft, route, frames, foam, aerial_assets, heading_offset=0):
     previous = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path))
     objects = set(bpy.data.objects) - previous
@@ -116,7 +124,7 @@ def add_ship(path, label, length, draft, route, frames, foam):
     lo = Vector(tuple(min(point[i] for point in corners) for i in range(3)))
     hi = Vector(tuple(max(point[i] for point in corners) for i in range(3)))
     dimensions = hi - lo
-    rotation = math.pi/2 if dimensions.x >= dimensions.y else 0.0
+    rotation = heading_offset + (math.pi / 2 if dimensions.x >= dimensions.y else 0.0)
     scale = length / max(dimensions.x, dimensions.y)
     center = Vector(((hi.x+lo.x)/2, (hi.y+lo.y)/2, lo.z))
     print(f'{label}: imported bounds {tuple(round(v, 3) for v in dimensions)}', flush=True)
@@ -132,8 +140,14 @@ def add_ship(path, label, length, draft, route, frames, foam):
     alignment.rotation_euler.z = rotation
     alignment.scale = (scale,) * 3
     alignment.location = -(Matrix.Rotation(rotation, 3, 'Z') @ center) * scale
+    if draft is None:
+        draft = -lo.z * scale
     alignment.location.z -= draft
-    add_wake(carrier, length, foam)
+    if foam is not None:
+        if aerial_assets:
+            aerial_materials.add_wake(carrier, length, foam)
+        else:
+            add_wake(carrier, length, foam)
 
     x, start, end, yaw = route
     carrier.rotation_euler.z = yaw
@@ -143,6 +157,7 @@ def add_ship(path, label, length, draft, route, frames, foam):
     for curve in carrier.animation_data.action.fcurves:
         for key in curve.keyframe_points:
             key.interpolation = 'LINEAR'
+    return carrier, objects
 
 
 def lighting_and_camera(scene, sky, rotation):
@@ -173,9 +188,7 @@ def lighting_and_camera(scene, sky, rotation):
     scene.camera = camera
 
 
-def main(args):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    scene = bpy.context.scene
+def configure_render(scene, args):
     if args.ray_traced:
         scene.render.engine = 'CYCLES'
         scene.cycles.samples = args.samples
@@ -183,13 +196,16 @@ def main(args):
         scene.cycles.max_bounces = 6
         scene.render.use_persistent_data = True
         preferences = bpy.context.preferences.addons['cycles'].preferences
-        preferences.compute_device_type = 'OPTIX'
-        preferences.get_devices()
-        for device in preferences.devices:
-            device.use = device.type == 'OPTIX'
-        if any(device.use for device in preferences.devices):
-            scene.cycles.device = 'GPU'
-            scene.cycles.denoiser = 'OPTIX'
+        scene.cycles.device = 'CPU'
+        scene.cycles.denoiser = 'OPENIMAGEDENOISE'
+        if 'OPTIX' in {item[0] for item in preferences.get_device_types(bpy.context)}:
+            preferences.compute_device_type = 'OPTIX'
+            preferences.refresh_devices()
+            if any(device.type == 'OPTIX' for device in preferences.devices):
+                for device in preferences.devices:
+                    device.use = device.type == 'OPTIX'
+                scene.cycles.device = 'GPU'
+                scene.cycles.denoiser = 'OPTIX'
     else:
         scene.render.engine = 'BLENDER_EEVEE_NEXT'
         scene.eevee.taa_render_samples = args.samples
@@ -200,15 +216,31 @@ def main(args):
     scene.frame_end = args.seconds * FPS
     scene.view_settings.view_transform = 'AgX'
     scene.view_settings.exposure = 0.50
-    add_water()
+
+
+def main(args):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    configure_render(scene, args)
+    add_water(args.aerial_materials)
     lighting_and_camera(scene, args.sky, args.sky_rotation)
-    foam = foam_material()
-    for model, label, length, draft, route in zip(
-        (ASSETS/'panamax-container.glb', ASSETS/'supramax-bulk.glb'),
-        ('A Panamax container ship', 'B Supramax bulk carrier'),
-        (12.4, 8.4), (0.46, 0.42), ship_routes(args.profile),
+    if args.aerial_materials:
+        aerial_materials.adjust_camera(scene.camera, args.profile)
+        aerial_materials.soften_daylight(scene.world)
+        scene.view_settings.look = "AgX - Medium Low Contrast"
+        scene.view_settings.exposure = 0.91
+        foam = aerial_materials.wake_material()
+    else:
+        foam = foam_material()
+    container = (ASSETS/'panamax-container.glb', 'A Panamax container ship', 12.4, 0.46, 0)
+    bulk = (ASSETS/'supramax-bulk.glb', 'B Supramax bulk carrier', 8.4, 0.42, 0)
+    if args.aerial_materials:
+        container = (args.aerial_materials/'feeder-container.glb', 'A Feeder container ship', 12.4, None, math.pi)
+        bulk = (args.aerial_materials/'tugboat.glb', 'B Harbour tug', 2.75, None, math.pi)
+    for (model, label, length, draft, heading_offset), route in zip(
+        (container, bulk), ship_routes(args.profile),
     ):
-        add_ship(model, label, length, draft, route, scene.frame_end, foam)
+        add_ship(model, label, length, draft, route, scene.frame_end, foam, args.aerial_materials, heading_offset)
 
     args.output.mkdir(parents=True, exist_ok=True)
     if args.preview_frame is not None:
@@ -217,14 +249,21 @@ def main(args):
         scene.render.filepath = str(args.output / 'preview.png')
         bpy.ops.render.render(write_still=True)
         return
-    scene.render.image_settings.file_format = 'JPEG'
-    scene.render.image_settings.quality = 95
+    if args.aerial_materials:
+        scene.render.image_settings.file_format = 'PNG'
+        scene.render.image_settings.compression = 15
+    else:
+        scene.render.image_settings.file_format = 'JPEG'
+        scene.render.image_settings.quality = 95
     scene.render.filepath = str(args.output / 'frame_')
     if args.blend:
         args.blend.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.file.pack_all()
         bpy.context.preferences.filepaths.save_version = 0
+        output_path = scene.render.filepath
+        scene.render.filepath = f'//{args.profile}-frames/frame_'
         bpy.ops.wm.save_as_mainfile(filepath=str(args.blend))
+        scene.render.filepath = output_path
     scene.frame_start = args.first_frame
     if args.last_frame is not None:
         scene.frame_end = args.last_frame
@@ -241,6 +280,7 @@ if __name__ == '__main__':
     parser.add_argument('--sky', type=Path, default=ASSETS/'simons_town_harbour.exr')
     parser.add_argument('--sky-rotation', type=float, default=200)
     parser.add_argument('--ray-traced', action='store_true')
+    parser.add_argument('--aerial-materials', nargs='?', const=ASSETS/'aerial-textures', type=Path)
     parser.add_argument('--preview-frame', type=int)
     parser.add_argument('--first-frame', type=int, default=1)
     parser.add_argument('--last-frame', type=int)

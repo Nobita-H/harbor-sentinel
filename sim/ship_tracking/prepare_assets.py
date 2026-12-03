@@ -1,3 +1,4 @@
+import argparse
 from hashlib import sha256
 from pathlib import Path
 import subprocess
@@ -60,6 +61,14 @@ def brighten_mapped_materials(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Prepare the local ship tracking assets")
+    parser.add_argument('--weights-only', action='store_true', help='Skip all simulation assets')
+    args = parser.parse_args()
+    if args.weights_only:
+        name = 'weights/yolo11s.pt'
+        print(checked_download(name, *ASSETS[name]))
+        return
+
     sources = {name: checked_download(name, *metadata) for name, metadata in ASSETS.items()}
     grab = CACHE / 'models/grab3d'
     grab.mkdir(exist_ok=True)

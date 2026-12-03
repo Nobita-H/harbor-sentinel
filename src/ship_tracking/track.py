@@ -23,11 +23,17 @@ TIMELINE = (*IDENTITY, 'detections', 'active_tracks', 'track_ids')
 
 def write_label(frame, label, x, baseline, color):
     font = cv2.FONT_HERSHEY_SIMPLEX
-    (width, height), _ = cv2.getTextSize(label, font, 0.51, 1)
-    baseline = max(height + 10, baseline)
-    x = min(max(x, 0), frame.shape[1] - width - 10)
-    cv2.rectangle(frame, (x, baseline - height - 7), (x + width + 10, baseline + 5), color, -1)
-    cv2.putText(frame, label, (x + 5, baseline), font, 0.51, (17, 27, 34), 1, cv2.LINE_AA)
+    scale = max(1.0, frame.shape[1] / 960)
+    font_scale = 0.51 * scale
+    thickness = round(scale)
+    pad = round(5 * scale)
+    (width, height), _ = cv2.getTextSize(label, font, font_scale, thickness)
+    baseline = max(height + 2 * pad, baseline)
+    x = min(max(x, 0), max(0, frame.shape[1] - width - 2 * pad))
+    cv2.rectangle(frame, (x, baseline - height - round(7 * scale)),
+                  (x + width + 2 * pad, baseline + pad), color, -1)
+    cv2.putText(frame, label, (x + pad, baseline), font, font_scale,
+                (17, 27, 34), thickness, cv2.LINE_AA)
 
 
 def track_clip(video, output, model, boat_class, tracks, detections, timeline, args):
@@ -37,6 +43,8 @@ def track_clip(video, output, model, boat_class, tracks, detections, timeline, a
     width = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
     capture.release()
+    overlay_scale = max(1.0, width / 960)
+    line_width = round(2 * overlay_scale)
     if not (fps > 0 and frame_total > 0 and width > 0 and height > 0):
         raise ValueError(f'Invalid source video: {video.name}')
 
@@ -84,12 +92,13 @@ def track_clip(video, output, model, boat_class, tracks, detections, timeline, a
                 color = COLORS[(track_id - 1) % len(COLORS)]
                 if len(history[track_id]) > 1:
                     cv2.polylines(frame, [np.asarray(history[track_id], dtype=np.int32)],
-                                  False, color, 2, cv2.LINE_AA)
-                cv2.rectangle(frame, (round(x1), round(y1)), (round(x2), round(y2)), color, 2)
-                write_label(frame, f'BOAT ID {track_id:02d}  {confidence:.2f}', round(x1), round(y1) - 4, color)
+                                  False, color, line_width, cv2.LINE_AA)
+                cv2.rectangle(frame, (round(x1), round(y1)), (round(x2), round(y2)), color, line_width)
+                label_y = round(y1) - round(4 * overlay_scale)
+                write_label(frame, f'BOAT ID {track_id:02d}  {confidence:.2f}', round(x1), label_y, color)
             timeline.writerow((*identity, len(boxes), len(ids), '|'.join(map(str, sorted(ids)))))
             write_label(frame, f'{args.source_label}  {args.camera}  FRAME {index:04d}  {index/fps:05.2f}s',
-                        12, 29, (230, 239, 244))
+                        round(12 * overlay_scale), round(29 * overlay_scale), (230, 239, 244))
             encoder.stdin.write(frame.tobytes())
         encoder.stdin.close()
         if encoder.wait() != 0:

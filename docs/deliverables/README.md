@@ -4,4 +4,4 @@
 
 | 任务 | Issue 或 PR | 成果路径或链接 | 检查方式 |
 | --- | --- | --- | --- |
-| 整船检测与航迹跟踪首版 | 12 月 5 日阶段交付 | [验收记录](ship-tracking-1205.md)及[场景复现](../../sim/ship_tracking/README.md) | 比对原片、带框视频与逐帧轨迹，复查交会遮挡和重新编号。 |
+| 整船检测与航迹跟踪首版 | 12 月 5 日阶段交付 | [截图与验收记录](ship-tracking-1205.md) · [美工、文案和完整包](https://github.com/Nobita-H/harbor-sentinel/releases/tag/untagged-390d7ef51630ab93ce26) · [场景复现](../../sim/ship_tracking/README.md) | 比对原片、带框视频与逐帧轨迹，复查交会遮挡和重新编号。 |

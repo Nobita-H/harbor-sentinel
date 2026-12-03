@@ -146,7 +146,7 @@ def render(args):
                     'g++', '-fPIC', '-O2', '-shared', str(Path(__file__).with_name(f'{name}.cc')),
                     '-o', str(plugins / f'libharbor_{name}.so'),
                     *(f'-I{gazebo / "include/OGRE" / part}' for part in ('', 'Paging', 'Terrain', 'Overlay')),
-                    *shlex.split(gazebo_flags),
+                    *shlex.split(gazebo_flags), '-std=c++17',
                     f'-Wl,-rpath,{gazebo / "lib"}',
                 ], check=True)
         capture = tmp / 'frames'
