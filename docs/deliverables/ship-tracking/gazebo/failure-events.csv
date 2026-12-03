@@ -1,0 +1,7 @@
+clip,camera_id,physical_ship,frame_index,timestamp_s,event,track_id,detections_in_frame,review_note
+02_crossing_raw,CAM01,B,41,3.416667,separated,2,2,两艘船分开，B 船持续使用编号 2
+02_crossing_raw,CAM01,B,53,4.416667,missed_visible,,1,B 船在近船左侧仍有船体可见，YOLO 未输出独立候选框
+02_crossing_raw,CAM01,B,72,6.000000,partial_track,6,2,B 船只露出局部，跟踪器临时分配编号 6
+02_crossing_raw,CAM01,B,92,7.666667,occluded,,1,B 船被挡住，此帧按遮挡不可评估记录
+02_crossing_raw,CAM01,B,117,9.750000,missed_visible,,1,B 船从近船右侧露出，YOLO 未输出独立候选框
+02_crossing_raw,CAM01,B,148,12.333333,id_reassigned,12,2,B 船稳定恢复轨迹，编号已由遮挡前的 2 变为 12
