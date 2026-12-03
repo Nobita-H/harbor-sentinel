@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[2] / 'docs/deliverables/ship-tracking'
+ROOT = Path(__file__).resolve().parents[1] / 'docs/deliverables/ship-tracking'
 SPECS = {
     'blender-reference': (24, {'approach_raw': 192}),
     'blender-aerial': (12, {'01_demo_raw': 144, '02_crossing_raw': 144}),

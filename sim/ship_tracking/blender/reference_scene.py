@@ -8,12 +8,11 @@ from types import SimpleNamespace
 
 import bpy
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blender_scene import ASSETS, add_ship, configure_render, lighting_and_camera
-import reference_sea
-import reference_ship
-import reference_wake
-from routes import ship_routes
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from sim.ship_tracking.blender import reference_sea, reference_ship, reference_wake
+from sim.ship_tracking.blender.blender_scene import ASSETS, add_ship, configure_render, lighting_and_camera
+from sim.ship_tracking.routes import ship_routes
 
 
 def arrange_nodes(tree):

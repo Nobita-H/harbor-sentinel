@@ -6,9 +6,10 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import aerial_materials
-from routes import FPS, RESOLUTION, ship_routes
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from sim.ship_tracking.blender import aerial_materials
+from sim.ship_tracking.routes import FPS, RESOLUTION, ship_routes
 
 
 ASSETS = Path.home() / '.cache/harbor-sentinel/models'

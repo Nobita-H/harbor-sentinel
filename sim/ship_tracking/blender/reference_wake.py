@@ -5,8 +5,8 @@ import tempfile
 
 import bpy
 
-from aerial_materials import arithmetic, color_mix, node, remap, set_input
-from wake_flow import bake, COLS, ROWS, COUNT, NX, NY, SPAN_X, SPAN_Y
+from sim.ship_tracking.blender.aerial_materials import arithmetic, color_mix, node, remap, set_input
+from sim.ship_tracking.blender.wake_flow import bake, COLS, ROWS, COUNT, NX, NY, SPAN_X, SPAN_Y
 
 
 def packed_flow(length, travel, duration):
