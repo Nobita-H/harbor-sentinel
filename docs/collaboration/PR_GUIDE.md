@@ -1,19 +1,19 @@
 # 航迹哨兵 GitHub 提交教程
 
-每项任务按 **查 Issue → 更新 `main` → 创建任务分支 → 提交并推送 → 发起 PR → 等待审核** 完成。截图来自本仓库和本机 VS Code，红框标出操作位置。图中第 1 号 Issue 是教程示例，实际交付以自己接到的 Issue 为准。
+每项任务按 **查 Issue → 更新 `main` → 创建任务分支 → 提交并推送 → 发起 PR → 等待审核** 完成。截图来自本仓库和本机 VS Code，红框标出操作位置。截图中的 `hangji-sentinel` 是仓库原名，请用下面的 `harbor-sentinel` 地址。图中第 1 号 Issue 是教程示例，实际交付以自己接到的 Issue 为准。
 
 ## 第一次加入
 
-用自己的 GitHub 用户名接受仓库邀请，再打开 [航迹哨兵仓库](https://github.com/Nobita-H/hangji-sentinel)。首次下载执行以下命令，再用 VS Code 打开 `hangji-sentinel` 文件夹。VS Code 中也可以按 `Ctrl+Shift+P`，选择 `Git: Clone` 并粘贴仓库地址。
+用自己的 GitHub 用户名接受仓库邀请，再打开 [航迹哨兵仓库](https://github.com/Nobita-H/harbor-sentinel)。首次下载执行以下命令，再用 VS Code 打开 `harbor-sentinel` 文件夹。VS Code 中也可以按 `Ctrl+Shift+P`，选择 `Git: Clone` 并粘贴仓库地址。
 
 ```bash
-git clone https://github.com/Nobita-H/hangji-sentinel.git
-cd hangji-sentinel
+git clone https://github.com/Nobita-H/harbor-sentinel.git
+cd harbor-sentinel
 ```
 
 ## ① 查看自己的 Issue
 
-打开仓库的 [Issues](https://github.com/Nobita-H/hangji-sentinel/issues)，查看分配给自己的任务，先读交付物、文件位置和验收标准。记下 Issue 编号，提交 PR 时会用到。
+打开仓库的 [Issues](https://github.com/Nobita-H/harbor-sentinel/issues)，查看分配给自己的任务，先读交付物、文件位置和验收标准。记下 Issue 编号，提交 PR 时会用到。
 
 ![GitHub Issues 与示例任务](screenshots/01-issues.png)
 
@@ -68,7 +68,7 @@ git push -u origin HEAD
 
 ## 仓库所有者如何邀请成员
 
-先收集每位队友的 **GitHub 用户名**，例如个人主页 `github.com/某个用户名` 中最后一段。打开仓库的 [Settings → Collaborators](https://github.com/Nobita-H/hangji-sentinel/settings/access)，点 **Add people（添加成员）**，搜索用户名并确认主页，再点邀请。
+先收集每位队友的 **GitHub 用户名**，例如个人主页 `github.com/某个用户名` 中最后一段。打开仓库的 [Settings → Collaborators](https://github.com/Nobita-H/harbor-sentinel/settings/access)，点 **Add people（添加成员）**，搜索用户名并确认主页，再点邀请。
 
 队友需要登录被邀请的账号，通过邀请邮件或 GitHub 通知点击 **Accept invitation（接受邀请）**。等待接受期间，成员页会显示邀请待处理。接受后，队友就能访问和推送分支，你可以在 Issue 的 **Assignees（负责人）** 给他们派任务。
 
