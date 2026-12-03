@@ -10,7 +10,7 @@ import tempfile
 import time
 from xml.etree import ElementTree as ET
 
-from routes import FPS, RESOLUTION, ship_routes
+from sim.ship_tracking.routes import FPS, RESOLUTION, ship_routes
 
 WIDTH, HEIGHT = RESOLUTION
 STEPS_PER_SECOND = 600

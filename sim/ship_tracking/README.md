@@ -20,7 +20,9 @@
 
 ## 从验收包原片复跑跟踪
 
-从[验收记录](../../docs/deliverables/ship-tracking-1205.md)下载并解压完整包。在解压目录根部打开 Bash，准备 uv、curl 和 FFmpeg。以下命令用 CPU 复跑检测，将结果另存到 `outputs/recheck/`，保留原始验收文件。下载脚本校验权重的 SHA-256。
+从[验收记录](../../docs/deliverables/ship-tracking-1205.md)下载并解压完整包。以下命令在 GitHub 仓库根目录的 Bash 中运行。准备 uv、curl 和 FFmpeg，将 `out` 指向解压后包含三个场景的目录。只用压缩包内的源码时，按包内 README 运行。
+
+这些命令用 CPU 复跑检测，将结果另存到 `outputs/recheck/`。下载脚本校验权重的 SHA-256。
 
 ```bash
 out=outputs/12-05-ship-tracking
@@ -54,7 +56,7 @@ weights="$cache/weights/yolo11s.pt"
 aerial_node="$cache/tools/gltf"
 npm install --prefix "$aerial_node" @gltf-transform/core@4.2.1 \
   @gltf-transform/extensions@4.2.1 @gltf-transform/functions@4.2.1 meshoptimizer@0.24.0
-"$tracking_python" sim/ship_tracking/prepare_aerial_assets.py --node-packages "$aerial_node"
+"$tracking_python" -m sim.ship_tracking.blender.prepare_aerial_assets --node-packages "$aerial_node"
 ```
 
 两个 Blender 场景均使用 tevy 的 [Container Ship](https://tevy.dev/models/container-ship) 和 Poly Haven 的 [Simon’s Town Harbour 环境光](https://polyhaven.com/a/simons_town_harbour)。交会场景还使用 tevy 的 [Harbour Tug](https://tevy.dev/models/tugboat)。船模使用 v1 LOD0，船模与环境光均为 CC0。
@@ -71,7 +73,7 @@ npm install --prefix "$aerial_node" @gltf-transform/core@4.2.1 \
 
 ```bash
 ref="$out/blender-reference"
-blender -b --python-exit-code 1 -P sim/ship_tracking/reference_scene.py -- \
+blender -b --python-exit-code 1 -P sim/ship_tracking/blender/reference_scene.py -- \
   "$ref" --samples 18 --still --frames "$ref/frames"
 ffmpeg -framerate 24 -start_number 1 -i "$ref/frames/frame_%04d.png" \
   -frames:v 192 -c:v libx264 -preset fast -threads 5 -crf 15 -pix_fmt yuv420p \
@@ -84,7 +86,7 @@ ffmpeg -framerate 24 -start_number 1 -i "$ref/frames/frame_%04d.png" \
   --source-label 'BLENDER SIM' --output "$ref"
 ```
 
-运行 `"$tracking_python" sim/ship_tracking/test_wake_flow.py` 可检查离船泡沫的横漂、滞后和消散，以及相邻时刻的数据边界。
+运行 `"$tracking_python" -m unittest discover -s tests -p 'test_ship_tracking_wake.py' -v` 可检查离船泡沫的横漂、滞后和消散，以及相邻时刻的数据边界。
 
 ## 双船交会复查
 
@@ -93,7 +95,7 @@ ffmpeg -framerate 24 -start_number 1 -i "$ref/frames/frame_%04d.png" \
 ```bash
 cross="$out/blender-aerial"
 mkdir -p "$cross"
-blender -b --python-exit-code 1 -P sim/ship_tracking/blender_scene.py -- crossing \
+blender -b --python-exit-code 1 -P sim/ship_tracking/blender/blender_scene.py -- crossing \
   "$cross/crossing-frames" --aerial-materials --ray-traced \
   --seconds 12 --resolution-scale 200 --samples 20 \
   --blend "$cross/harbor-crossing.blend"
@@ -116,8 +118,8 @@ fi
 ```bash
 "$tracking_python" sim/ship_tracking/prepare_assets.py
 gaz="$out/gazebo"
-python3 sim/ship_tracking/render.py demo "$gaz/01_demo_raw.mp4" --gazebo "$GAZEBO_PREFIX"
-python3 sim/ship_tracking/render.py crossing "$gaz/02_crossing_raw.mp4" --gazebo "$GAZEBO_PREFIX"
+python3 -m sim.ship_tracking.gazebo.render demo "$gaz/01_demo_raw.mp4" --gazebo "$GAZEBO_PREFIX"
+python3 -m sim.ship_tracking.gazebo.render crossing "$gaz/02_crossing_raw.mp4" --gazebo "$GAZEBO_PREFIX"
 "$tracking_python" src/ship_tracking/track.py "$gaz/01_demo_raw.mp4" "$gaz/02_crossing_raw.mp4" \
   --weights "$cache/weights/yolo11s.pt" --output "$gaz"
 ```

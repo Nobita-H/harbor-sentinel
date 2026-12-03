@@ -5,7 +5,7 @@ import math
 import bpy
 from mathutils import Vector
 
-from aerial_materials import arithmetic, color_mix, node, remap, set_input
+from sim.ship_tracking.blender.aerial_materials import arithmetic, color_mix, node, remap, set_input
 
 
 def ripple_normal(graph, position, label, stretch, heading, speed, height, previous=None, sharpness=1.0):

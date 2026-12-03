@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from wake_flow import releases, water_field
+from sim.ship_tracking.blender.wake_flow import releases, water_field
 
 
 class WakeTransportTest(unittest.TestCase):

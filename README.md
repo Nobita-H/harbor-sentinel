@@ -9,12 +9,26 @@
 - 每项任务从最新的 `main` 创建分支，提交后发起 Pull Request，由负责人审核合并。
 - 在 [交付索引](docs/deliverables/README.md) 查找已经合入的成果和可访问的素材链接。
 
-## 文件放在哪里
+## 仓库目录
 
-| 内容 | 建议目录 |
+| 目录 | 内容 |
 | --- | --- |
-| Gazebo 场景、模型与启动配置 | `sim/` |
-| 检测、跟踪、核验、规划或回传代码 | `src/` |
-| 验收记录、说明、PPT 插图和成果索引 | `docs/deliverables/` |
+| [`src/ship_tracking/`](src/ship_tracking/) | 整船检测与航迹跟踪程序、运行依赖 |
+| [`sim/ship_tracking/`](sim/ship_tracking/) | [场景复现说明](sim/ship_tracking/README.md)、共用航线和素材下载脚本 |
+| [`sim/ship_tracking/blender/`](sim/ship_tracking/blender/) | 单船迎面航拍、双船交会场景与渲染 |
+| [`sim/ship_tracking/gazebo/`](sim/ship_tracking/gazebo/) | Gazebo 场景生成、航线和相机插件 |
+| [`tests/`](tests/) | 验收 CSV 核对、船尾泡沫回归测试 |
+| [`docs/deliverables/`](docs/deliverables/) | 交付索引、验收记录、截图和逐帧数据 |
+| [`docs/collaboration/`](docs/collaboration/) | 团队协作教程与配图 |
 
-原始视频、大型素材和模型权重存放在团队共享盘，在交付索引或对应 Issue 中记录链接、来源与版本。展示材料注明「仿真」「台架实拍」或「公开实景离线回放」。
+本地生成的工程、视频和跟踪结果放在 `outputs/`，Git 会忽略该目录。大型素材通过仓库交付附件或团队共享盘分发，在交付索引或对应 Issue 中记录链接、来源与版本。展示材料注明「仿真」「台架实拍」或「公开实景离线回放」。
+
+## 快速验收
+
+在仓库根目录运行以下命令，使用 Python 标准库核对三组场景的逐帧记录。
+
+```bash
+python3 -m unittest discover -s tests -p 'test_ship_tracking_delivery.py' -v
+```
+
+安装 NumPy 后，可运行 `python3 -m unittest discover -s tests -v` 一并检查船尾泡沫。

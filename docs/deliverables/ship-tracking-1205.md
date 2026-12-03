@@ -12,7 +12,7 @@
 | 文案 | `writing.zip` | 阶段进展、结果汇总、原片对照、逐帧记录、失败例和来源。独立判读结果待补。 |
 | 技术与验收 | `review.zip` | 两个 Blender 工程、三组场景的原片与回放、源码及验收记录。解压到独立目录后，从 `outputs/12-05-ship-tracking/` 查看下表。 |
 
-只需查数据时，直接打开[仿真汇总](ship-tracking/blender-reference/仿真结果汇总.csv)、[单船轨迹](ship-tracking/blender-reference/tracks.csv)、[双船事件](ship-tracking/blender-aerial/failure-events.csv)或 [Gazebo 事件](ship-tracking/gazebo/failure-events.csv)。在仓库根目录运行 `python3 sim/ship_tracking/test_delivery.py -v` 可离线核对三组数据的逐帧计数、编号及关键帧记录。
+只需查数据时，直接打开[仿真汇总](ship-tracking/blender-reference/仿真结果汇总.csv)、[单船轨迹](ship-tracking/blender-reference/tracks.csv)、[双船事件](ship-tracking/blender-aerial/failure-events.csv)或 [Gazebo 事件](ship-tracking/gazebo/failure-events.csv)。按[快速验收](../../README.md#快速验收)运行离线检查，可核对三组数据的逐帧计数、编号及关键帧记录。
 
 ## 先看检测与换号
 

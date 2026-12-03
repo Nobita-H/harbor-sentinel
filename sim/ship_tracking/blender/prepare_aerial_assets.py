@@ -4,7 +4,7 @@ import subprocess
 
 from PIL import Image, ImageFilter
 
-from prepare_assets import ASSETS, checked_download
+from sim.ship_tracking.prepare_assets import ASSETS, checked_download
 
 
 SOURCE = 'models/aerial-textures/'
