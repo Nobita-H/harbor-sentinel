@@ -5,7 +5,7 @@
 ## 开始协作
 
 - 第一次参与项目，按 [GitHub 与 VS Code 提交教程](docs/collaboration/PR_GUIDE.md) 完成一次提交。仓库所有者可以在教程末尾查看邀请步骤。
-- 在 [Issues](../../issues) 查看当前任务、交付位置和验收标准。
+- 在 [Issues](https://github.com/Nobita-H/hangji-sentinel/issues) 查看当前任务、交付位置和验收标准。
 - 每项任务从最新的 `main` 创建分支，提交后发起 Pull Request，由负责人审核合并。
 - 在 [交付索引](docs/deliverables/README.md) 查找已经合入的成果和可访问的素材链接。
 

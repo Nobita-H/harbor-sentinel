@@ -37,6 +37,8 @@ git switch -c codex/issue-1-pr-guide
 
 ![VS Code 源代码管理、暂存区与提交按钮](screenshots/03-vscode-commit.png)
 
+![提交后在 VS Code 发布任务分支](screenshots/03b-vscode-publish.png)
+
 习惯用终端也可以按下面的顺序。将示例路径换成自己实际交付的文件，有多个文件就逐个加入。
 
 ```bash
@@ -62,10 +64,12 @@ git push -u origin HEAD
 
 当前私有仓库的 GitHub 套餐不支持 `main` 分支保护。请按团队约定在任务分支提交和推送，把 PR 合并留给负责人。
 
-![GitHub PR 的更改文件入口和审核界面](screenshots/05-pr-review.png)
+![GitHub PR 的 Files changed 审核入口](screenshots/05-pr-review.png)
 
 ## 仓库所有者如何邀请成员
 
-先收集每位队友的 **GitHub 用户名**，例如个人主页 `github.com/某个用户名` 中最后一段。打开仓库的 [Settings → Collaborators](https://github.com/Nobita-H/hangji-sentinel/settings/access)，点 **Add people（添加成员）**，搜索用户名并确认头像、主页，再点邀请。队友接受后就能访问仓库，你可以到 Issue 的 **Assignees（负责人）** 给他们派任务。按用户名逐个邀请即可。
+先收集每位队友的 **GitHub 用户名**，例如个人主页 `github.com/某个用户名` 中最后一段。打开仓库的 [Settings → Collaborators](https://github.com/Nobita-H/hangji-sentinel/settings/access)，点 **Add people（添加成员）**，搜索用户名并确认主页，再点邀请。
+
+队友需要登录被邀请的账号，通过邀请邮件或 GitHub 通知点击 **Accept invitation（接受邀请）**。等待接受期间，成员页会显示邀请待处理。接受后，队友就能访问和推送分支，你可以在 Issue 的 **Assignees（负责人）** 给他们派任务。
 
 ![GitHub 仓库成员管理与添加成员按钮](screenshots/06-invite.png)
