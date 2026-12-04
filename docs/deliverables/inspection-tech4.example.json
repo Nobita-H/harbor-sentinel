@@ -1,0 +1,9 @@
+{
+  "task_id": "TASK-A07-V1",
+  "task_version": 3,
+  "vessel_id": "A-07",
+  "voyage_id": "VOY-001",
+  "assigned_uav": "UAV-02",
+  "deadline": "2026-12-04T10:20:00+08:00",
+  "items": []
+}
