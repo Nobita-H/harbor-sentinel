@@ -1,0 +1,61 @@
+{
+  "data_source": "simulation",
+  "case_id": "SIM-02",
+  "rule": "SIM-IN-01 v1",
+  "arrival_truth_s": 240,
+  "lead_time_s": 150,
+  "events": [
+    {
+      "event": "ALERT_RAISED",
+      "screen_text": "进港报告待核",
+      "time_s": 90,
+      "track_id": "临时-B",
+      "identity_candidates": [
+        "B"
+      ],
+      "voyage_id": "V-102",
+      "berth_id": "B2",
+      "state_code": "REPORT_REVIEW_REQUIRED",
+      "state_label": "应报待核",
+      "reason": "最新报告 V2 已撤销，当前无有效回执。",
+      "action": "发出进港报告待核提醒",
+      "eta_s": [
+        218,
+        268
+      ],
+      "ledger_snapshot_s": 90,
+      "candidate_receipt": {
+        "id": "SIM-R2",
+        "version": 2,
+        "status": "撤销"
+      },
+      "source_frame_ref": "SIM/B/090"
+    },
+    {
+      "event": "ALERT_CLEARED",
+      "screen_text": "新回执匹配，撤警",
+      "time_s": 150,
+      "track_id": "临时-B",
+      "identity_candidates": [
+        "B"
+      ],
+      "voyage_id": "V-102",
+      "berth_id": "B2",
+      "state_code": "MATCHED",
+      "state_label": "已匹配",
+      "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+      "action": "撤警 · 补充回执已匹配",
+      "eta_s": [
+        225,
+        259
+      ],
+      "ledger_snapshot_s": 150,
+      "candidate_receipt": {
+        "id": "SIM-R3",
+        "version": 3,
+        "status": "有效"
+      },
+      "source_frame_ref": "SIM/B/150"
+    }
+  ]
+}

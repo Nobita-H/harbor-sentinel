@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "data_source": "simulation",
+  "case_id": "SIM-05",
+  "track_id": "临时-B",
+  "captured_time_s": 120,
+  "reviewed_time_s": 120,
+  "frame_ref": "SIM/B/120",
+  "review_method": "模拟人工船名或标志复核",
+  "result": "CONFIRMED",
+  "confirmed_identity": "B",
+  "reason": "交会后身份候选收敛至 B（模拟）"
+}

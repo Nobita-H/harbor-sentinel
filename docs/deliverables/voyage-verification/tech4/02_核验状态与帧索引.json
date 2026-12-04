@@ -1,0 +1,1750 @@
+{
+  "schema_version": "1.0",
+  "dataset": "verification_output",
+  "data_source": "simulation",
+  "rule": "SIM-IN-01 v1",
+  "time_unit": "s",
+  "cases": [
+    {
+      "case_id": "SIM-01",
+      "case_name": "A 船 · 有效报告",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 30,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            215,
+            273
+          ],
+          "ledger_snapshot_s": 60,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            218,
+            268
+          ],
+          "ledger_snapshot_s": 90,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            222,
+            264
+          ],
+          "ledger_snapshot_s": 120,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            225,
+            259
+          ],
+          "ledger_snapshot_s": 150,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            229,
+            254
+          ],
+          "ledger_snapshot_s": 180,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            232,
+            250
+          ],
+          "ledger_snapshot_s": 210,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "state_code": "BOUNDARY_REACHED",
+          "state_label": "到达边界",
+          "reason": "已到达模拟观察边界，入口提前提醒窗口结束。",
+          "action": null,
+          "eta_s": [
+            240,
+            245
+          ],
+          "ledger_snapshot_s": 240,
+          "candidate_receipt": {
+            "id": "SIM-A1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/A/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-02",
+      "case_name": "B 船 · 报告变更与撤警",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 30,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            215,
+            273
+          ],
+          "ledger_snapshot_s": 60,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "最新报告 V2 已撤销，当前无有效回执。",
+          "action": "发出进港报告待核提醒",
+          "eta_s": [
+            218,
+            268
+          ],
+          "ledger_snapshot_s": 90,
+          "candidate_receipt": {
+            "id": "SIM-R2",
+            "version": 2,
+            "status": "撤销"
+          },
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "最新报告 V2 已撤销，当前无有效回执。",
+          "action": null,
+          "eta_s": [
+            222,
+            264
+          ],
+          "ledger_snapshot_s": 120,
+          "candidate_receipt": {
+            "id": "SIM-R2",
+            "version": 2,
+            "status": "撤销"
+          },
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": "撤警 · 补充回执已匹配",
+          "eta_s": [
+            225,
+            259
+          ],
+          "ledger_snapshot_s": 150,
+          "candidate_receipt": {
+            "id": "SIM-R3",
+            "version": 3,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            229,
+            254
+          ],
+          "ledger_snapshot_s": 180,
+          "candidate_receipt": {
+            "id": "SIM-R3",
+            "version": 3,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            232,
+            250
+          ],
+          "ledger_snapshot_s": 210,
+          "candidate_receipt": {
+            "id": "SIM-R3",
+            "version": 3,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "BOUNDARY_REACHED",
+          "state_label": "到达边界",
+          "reason": "已到达模拟观察边界，入口提前提醒窗口结束。",
+          "action": null,
+          "eta_s": [
+            240,
+            245
+          ],
+          "ledger_snapshot_s": 240,
+          "candidate_receipt": {
+            "id": "SIM-R3",
+            "version": 3,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-03",
+      "case_name": "B 船 · 应报未匹配",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 30,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": "发出进港报告待核提醒",
+          "eta_s": [
+            215,
+            273
+          ],
+          "ledger_snapshot_s": 60,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": null,
+          "eta_s": [
+            218,
+            268
+          ],
+          "ledger_snapshot_s": 90,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": null,
+          "eta_s": [
+            222,
+            264
+          ],
+          "ledger_snapshot_s": 120,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": null,
+          "eta_s": [
+            225,
+            259
+          ],
+          "ledger_snapshot_s": 150,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": null,
+          "eta_s": [
+            229,
+            254
+          ],
+          "ledger_snapshot_s": 180,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": null,
+          "eta_s": [
+            232,
+            250
+          ],
+          "ledger_snapshot_s": 210,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "BOUNDARY_REACHED",
+          "state_label": "到达边界",
+          "reason": "已到达模拟观察边界，入口提前提醒窗口结束。",
+          "action": "关闭入口提醒 · 转人工跟进",
+          "eta_s": [
+            240,
+            245
+          ],
+          "ledger_snapshot_s": 240,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-04",
+      "case_name": "B 船 · 数据源滞后",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "报告源尚未覆盖核验时点或台账快照滞后。",
+          "action": null,
+          "eta_s": [
+            215,
+            273
+          ],
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "报告源尚未覆盖核验时点或台账快照滞后。",
+          "action": null,
+          "eta_s": [
+            218,
+            268
+          ],
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "报告源尚未覆盖核验时点或台账快照滞后。",
+          "action": null,
+          "eta_s": [
+            222,
+            264
+          ],
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "报告源尚未覆盖核验时点或台账快照滞后。",
+          "action": null,
+          "eta_s": [
+            225,
+            259
+          ],
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "报告源尚未覆盖核验时点或台账快照滞后。",
+          "action": null,
+          "eta_s": [
+            229,
+            254
+          ],
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "报告源尚未覆盖核验时点或台账快照滞后。",
+          "action": null,
+          "eta_s": [
+            232,
+            250
+          ],
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "BOUNDARY_REACHED",
+          "state_label": "到达边界",
+          "reason": "已到达模拟观察边界，入口提前提醒窗口结束。",
+          "action": null,
+          "eta_s": [
+            240,
+            245
+          ],
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-05",
+      "case_name": "B 船 · 双船交会身份歧义",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B",
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B",
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 30,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B",
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "交会期间存在多个身份候选，等待身份复核。",
+          "action": null,
+          "eta_s": [
+            215,
+            273
+          ],
+          "ledger_snapshot_s": 60,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B",
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "交会期间存在多个身份候选，等待身份复核。",
+          "action": null,
+          "eta_s": [
+            218,
+            268
+          ],
+          "ledger_snapshot_s": 90,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            222,
+            264
+          ],
+          "ledger_snapshot_s": 120,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            225,
+            259
+          ],
+          "ledger_snapshot_s": 150,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            229,
+            254
+          ],
+          "ledger_snapshot_s": 180,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "MATCHED",
+          "state_label": "已匹配",
+          "reason": "身份、航次及泊位一致，预计到达区间落入回执有效窗口。",
+          "action": null,
+          "eta_s": [
+            232,
+            250
+          ],
+          "ledger_snapshot_s": 210,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "BOUNDARY_REACHED",
+          "state_label": "到达边界",
+          "reason": "已到达模拟观察边界，入口提前提醒窗口结束。",
+          "action": null,
+          "eta_s": [
+            240,
+            245
+          ],
+          "ledger_snapshot_s": 240,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-06",
+      "case_name": "C 船 · 仅过境",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 30,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "TRANSIT_ONLY",
+          "state_label": "仅过境",
+          "reason": "已人工确认仅过境，退出 SIM-IN-01 核验。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 60,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "TRANSIT_ONLY",
+          "state_label": "仅过境",
+          "reason": "已人工确认仅过境，退出 SIM-IN-01 核验。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 90,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "TRANSIT_ONLY",
+          "state_label": "仅过境",
+          "reason": "已人工确认仅过境，退出 SIM-IN-01 核验。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 120,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "TRANSIT_ONLY",
+          "state_label": "仅过境",
+          "reason": "已人工确认仅过境，退出 SIM-IN-01 核验。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 150,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "TRANSIT_ONLY",
+          "state_label": "仅过境",
+          "reason": "已人工确认仅过境，退出 SIM-IN-01 核验。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 180,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "TRANSIT_ONLY",
+          "state_label": "仅过境",
+          "reason": "已人工确认仅过境，退出 SIM-IN-01 核验。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 210,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "TRANSIT_ONLY",
+          "state_label": "仅过境",
+          "reason": "已人工确认仅过境，退出 SIM-IN-01 核验。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 240,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/C/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-07",
+      "case_name": "B 船 · 证据恢复后提醒",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 30,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "无法确认稳定入区趋势或位置误差过大。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 60,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "无法确认稳定入区趋势或位置误差过大。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 90,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": "发出进港报告待核提醒",
+          "eta_s": [
+            222,
+            264
+          ],
+          "ledger_snapshot_s": 120,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": null,
+          "eta_s": [
+            225,
+            259
+          ],
+          "ledger_snapshot_s": 150,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": null,
+          "eta_s": [
+            229,
+            254
+          ],
+          "ledger_snapshot_s": 180,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "已确认规则适用，报告源已更新，未找到对应的进港报告。",
+          "action": null,
+          "eta_s": [
+            232,
+            250
+          ],
+          "ledger_snapshot_s": 210,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "BOUNDARY_REACHED",
+          "state_label": "到达边界",
+          "reason": "已到达模拟观察边界，入口提前提醒窗口结束。",
+          "action": "关闭入口提醒 · 转人工跟进",
+          "eta_s": [
+            240,
+            245
+          ],
+          "ledger_snapshot_s": 240,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-08",
+      "case_name": "B 船 · 报告窗口不符",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 30,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "候选报告有效窗口与预计到达区间完全不重叠。",
+          "action": "发出进港报告待核提醒",
+          "eta_s": [
+            215,
+            273
+          ],
+          "ledger_snapshot_s": 60,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "候选报告有效窗口与预计到达区间完全不重叠。",
+          "action": null,
+          "eta_s": [
+            218,
+            268
+          ],
+          "ledger_snapshot_s": 90,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "候选报告有效窗口与预计到达区间完全不重叠。",
+          "action": null,
+          "eta_s": [
+            222,
+            264
+          ],
+          "ledger_snapshot_s": 120,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "候选报告有效窗口与预计到达区间完全不重叠。",
+          "action": null,
+          "eta_s": [
+            225,
+            259
+          ],
+          "ledger_snapshot_s": 150,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "候选报告有效窗口与预计到达区间完全不重叠。",
+          "action": null,
+          "eta_s": [
+            229,
+            254
+          ],
+          "ledger_snapshot_s": 180,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "REPORT_REVIEW_REQUIRED",
+          "state_label": "应报待核",
+          "reason": "候选报告有效窗口与预计到达区间完全不重叠。",
+          "action": null,
+          "eta_s": [
+            232,
+            250
+          ],
+          "ledger_snapshot_s": 210,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "BOUNDARY_REACHED",
+          "state_label": "到达边界",
+          "reason": "已到达模拟观察边界，入口提前提醒窗口结束。",
+          "action": "关闭入口提醒 · 转人工跟进",
+          "eta_s": [
+            240,
+            245
+          ],
+          "ledger_snapshot_s": 240,
+          "candidate_receipt": {
+            "id": "SIM-R1",
+            "version": 1,
+            "status": "有效"
+          },
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-09",
+      "case_name": "B 船 · 适用性待核",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 0,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "OBSERVING",
+          "state_label": "观察中",
+          "reason": "尚未到模拟核验时点（60 秒）。",
+          "action": null,
+          "eta_s": null,
+          "ledger_snapshot_s": 30,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "SIM-IN-01 适用性尚未获得确认。",
+          "action": null,
+          "eta_s": [
+            215,
+            273
+          ],
+          "ledger_snapshot_s": 60,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "SIM-IN-01 适用性尚未获得确认。",
+          "action": null,
+          "eta_s": [
+            218,
+            268
+          ],
+          "ledger_snapshot_s": 90,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "SIM-IN-01 适用性尚未获得确认。",
+          "action": null,
+          "eta_s": [
+            222,
+            264
+          ],
+          "ledger_snapshot_s": 120,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "SIM-IN-01 适用性尚未获得确认。",
+          "action": null,
+          "eta_s": [
+            225,
+            259
+          ],
+          "ledger_snapshot_s": 150,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "SIM-IN-01 适用性尚未获得确认。",
+          "action": null,
+          "eta_s": [
+            229,
+            254
+          ],
+          "ledger_snapshot_s": 180,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "INSUFFICIENT_EVIDENCE",
+          "state_label": "资料不足",
+          "reason": "SIM-IN-01 适用性尚未获得确认。",
+          "action": null,
+          "eta_s": [
+            232,
+            250
+          ],
+          "ledger_snapshot_s": 210,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "state_code": "BOUNDARY_REACHED",
+          "state_label": "到达边界",
+          "reason": "已到达模拟观察边界，入口提前提醒窗口结束。",
+          "action": null,
+          "eta_s": [
+            240,
+            245
+          ],
+          "ledger_snapshot_s": 240,
+          "candidate_receipt": null,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    }
+  ]
+}

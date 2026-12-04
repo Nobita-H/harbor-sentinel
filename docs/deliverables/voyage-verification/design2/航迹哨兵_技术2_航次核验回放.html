@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>航迹哨兵 · 航次核验回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:#173446;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1200px;margin:auto;padding:30px 24px}header{background:#10374a;color:#fff;padding:28px 32px;border-radius:16px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,36px)}header p{color:#d5e5ec;margin:0}section,details{background:#fff;border:1px solid #d9e5e9;border-radius:13px;padding:20px;margin-top:16px}button,select{border:1px solid #a6c0ca;border-radius:7px;padding:8px 12px;font:inherit;color:inherit;background:#fff}button{cursor:pointer}button.primary{background:#145c65;color:white;border-color:#145c65}button:disabled{opacity:.5;cursor:default}.controls,.stats{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stats span{padding:6px 10px;background:#eff6f6;border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #dce6eb;vertical-align:top}th{background:#f0f5f7}.scroll{overflow:auto}.muted,small{color:#526873}.state{font-weight:700;color:#125b58}.alert{color:#a03319}.track{position:relative;background:#e6f1f5;margin:20px 0 12px;height:90px;border-radius:8px;overflow:hidden}.lane{position:absolute;top:47%;width:100%;border-top:2px dashed #799eaf}.line{position:absolute;top:0;height:100%;border-left:2px solid #7f9ca9;font-size:12px;padding-left:4px}.ship{position:absolute;top:37%;background:#145c65;color:white;padding:1px 7px;border-radius:5px;transform:translateX(-50%);white-space:nowrap}.track-caption{font-size:13px;color:#526873}input[type=range]{width:100%;accent-color:#145c65}summary{font-weight:700;cursor:pointer}@media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:15px}}
+</style>
+<main>
+<header><h1>航迹哨兵 · 航次核验与提前预警</h1><p>技术 2 首版验收与路演回放 · 模拟航迹、船舶身份和报告台账</p></header>
+<section aria-label="回放控制">
+<div class="controls"><label for="cases">选择场景</label><select id="cases"></select><button id="play" class="primary">播放</button><button id="prev">上一步</button><button id="next">下一步</button><button id="reset">回到起点</button><button id="download">导出验收 JSON</button></div>
+<label for="seek" id="clock"></label><input type="range" id="seek" min="0" value="0" step="1">
+<p id="scenario" class="muted"></p>
+</section>
+<div class="grid">
+<section><h2>入口航迹</h2><div class="track" aria-hidden="true"><div class="lane"></div><div class="line" style="left:30.5%">观察线</div><div class="line" style="left:89%">到达边界</div><div class="ship" id="ship"></div></div><p class="track-caption">沿航道距离示意 · 0 m 为到达边界</p><p id="track"></p><p id="eta"></p></section>
+<section><h2>当时的核验结果</h2><p id="status" role="status"></p><p id="reason"></p><p id="action"></p><p id="evidence" class="muted"></p></section>
+</div>
+<section><h2>已有报告及版本</h2><p class="muted" id="source"></p><div class="scroll"><table><thead><tr><th>类别</th><th>身份／航次／泊位</th><th>版本／回执</th><th>更新时间</th><th>有效窗口</th><th>状态</th></tr></thead><tbody id="reports"></tbody></table></div></section>
+<section><h2>状态变更记录</h2><div class="scroll"><table><thead><tr><th>时间</th><th>状态</th><th>动作</th><th>原因</th></tr></thead><tbody id="timeline"></tbody></table></div></section>
+<section><h2>整套场景验收</h2><p class="stats" id="stats"></p><div class="scroll"><table><thead><tr><th>场景</th><th>预期 vs 实际</th><th>验收</th><th>提前量</th></tr></thead><tbody id="checks"></tbody></table></div><small>指标按航次计。提前量为到达边界真值时刻减该航次首次预期提醒时段内的有效提醒时刻。撤警保留历史记录。全部指标仅来自内置模拟样本。</small></section>
+<details><summary>联调接口与路演提示</summary><p>技术 1 输入观测时间、临时船号、身份候选、沿航道剩余距离、误差、原帧引用。身份无法唯一关联时保留候选。技术 4 可补充船名或标志复核证据。技术 2 向美工交付状态轴与预警、撤警时间点，向下游提供核验状态及证据索引，匹配后由下游独立确认待检条件。</p><p>路演选“B 船 · 报告变更与撤警”，用下一步停在 90 秒展示缺失有效回执，再停在 150 秒展示补充回执和撤警。随后切到“数据源滞后”展示相同进港迹象下的证据不足。</p><p>模拟规则 SIM-IN-01 v1。已确认适用、达到本案例核验时点、数据源已更新且轨迹与身份证据足够时，才允许触发“进港报告待核”。轨迹点、报告和证据引用均为演示数据。轨迹图为示意，原片联调、真实授权接口、实际误警漏警与人工核查工时仍待验证。</p></details>
+</main>
+<script>
+'use strict';
+const RULE='SIM-IN-01 v1';
+const MATCH='已匹配', ALERT='应报未匹配', WAIT='证据不足', PASS='仅过境';
+const ticks=[0,30,60,90,120,150,180,210,240];
+const doc=(v,at,status='有效',type='进港报告',extra={})=>({v,at,status,type,id:'B',voyage:'V-102',berth:'B2',receipt:'SIM-R'+v,from:0,to:420,...extra});
+const valid=doc(1,0);
+const cases=[
+ {name:'A 船 · 有效报告',desc:'身份、航次、泊位及时间窗口一致。',id:'A',voyage:'V-101',berth:'A1',reports:[doc(1,0,'有效','进港报告',{id:'A',voyage:'V-101',berth:'A1',receipt:'SIM-A1'})],expected:[[60,MATCH]],arrival:240},
+ {name:'B 船 · 报告变更与撤警',desc:'旧回执先匹配，90 秒撤回，150 秒收到新版回执。',reports:[valid,doc(2,90,'撤销'),doc(3,150)],expected:[[60,MATCH],[90,ALERT],[150,MATCH]],truth:[90,150],arrival:240},
+ {name:'B 船 · 应报未匹配',desc:'只有港口预约。数据来源正常更新，台账内没有对应进港回执。',reports:[doc(1,0,'有效','港口预约')],expected:[[60,ALERT]],truth:[60,240],arrival:240},
+ {name:'B 船 · 数据源滞后',desc:'已观察到进港方向，但报告数据源更新时间停在 0 秒。',reports:[],stale:true,expected:[[60,WAIT]],arrival:240},
+ {name:'B 船 · 双船交会身份歧义',desc:'保留 B、C 两个身份候选，120 秒收到补充身份确认。',reports:[valid],ambiguous:true,expected:[[60,WAIT],[120,MATCH]],arrival:240},
+ {name:'C 船 · 仅过境',desc:'轨迹沿岸，业务复核已确认仅过境。',id:'C',reports:[],passing:true,expected:[[60,PASS]]},
+ {name:'B 船 · 证据恢复后提醒',desc:'30 秒观测误差过大，120 秒积累到三个连续可靠轨迹点；有效台账仍无匹配回执。',reports:[],uncertain:true,expected:[[60,WAIT],[120,ALERT]],truth:[60,240],arrival:240},
+ {name:'B 船 · 报告窗口不符',desc:'候选报告存在，但有效窗口在模拟到达之后。',reports:[doc(1,0,'有效','进港报告',{from:300,to:420})],expected:[[60,ALERT]],truth:[60,240],arrival:240},
+ {name:'B 船 · 适用性待核',desc:'接到进港迹象，业务规则适用性未得到确认。',reports:[],unknown:true,expected:[[60,WAIT]],arrival:240}
+];
+function observation(c,t){
+ const id=c.id||'B';
+ return {t,id:'临时-'+id,ids:c.ambiguous&&t<120?[id,'C']:[id],voyage:c.voyage||'V-102',berth:c.berth||'B2',distance:c.passing?530+2*t:1200-5*t,error:c.uncertain&&t===30?160:20,frame:'SIM/'+id+'/'+String(t).padStart(3,'0')};
+}
+function estimate(history){
+ const a=history.slice(-3);
+ if(a.length<3||a.some(o=>o.error>60)||a.some((o,i)=>i&&o.distance>=a[i-1].distance)) return null;
+ const last=a[2];
+ const elapsed=last.t-a[0].t;
+ const delta=a[0].distance-last.distance;
+ const uncertainty=a[0].error+last.error;
+ const low=(delta-uncertainty)/elapsed, high=(delta+uncertainty)/elapsed;
+ if(low<1) return null;
+ return [last.t+Math.floor(Math.max(0,last.distance-last.error)/high),last.t+Math.ceil((last.distance+last.error)/low)];
+}
+function assess(c,history){
+ const o=history.at(-1), t=o.t;
+ const reports=c.reports.filter(r=>r.at<=t);
+ const updated=c.stale?0:t;
+ const eta=estimate(history);
+ const same=reports.filter(r=>r.type==='进港报告'&&o.ids.includes(r.id)&&r.voyage===o.voyage&&r.berth===o.berth);
+ const latest=[...same].sort((a,b)=>b.at-a.at||b.v-a.v)[0];
+ const result=(state,reason)=>({t,o,reports,updated,eta,latest,state,reason});
+ if(t<60) return result('观察中','尚未到模拟核验时点（60 秒）。');
+ if(c.passing) return result(PASS,'已人工确认仅过境，退出 SIM-IN-01 核验。');
+ if(o.distance<=0) return result('到达边界','已到达模拟观察边界，入口提前提醒窗口结束。');
+ if(c.unknown) return result(WAIT,'SIM-IN-01 适用性尚未获得确认。');
+ if(o.ids.length!==1) return result(WAIT,'交会期间存在多个身份候选，等待身份复核。');
+ if(!eta) return result(WAIT,'无法确认稳定入区趋势或位置误差过大。');
+ if(updated<60||t-updated>45) return result(WAIT,'报告源尚未覆盖核验时点或台账快照滞后。');
+ if(!latest) return result(ALERT,'已确认规则适用，报告源已更新，未找到对应的进港报告。');
+ if(latest.status!=='有效') return result(ALERT,'最新报告 V'+latest.v+' 已撤销，当前无有效回执。');
+ if(eta[1]<latest.from||eta[0]>latest.to) return result(ALERT,'候选报告有效窗口与预计到达区间完全不重叠。');
+ if(eta[0]<latest.from||eta[1]>latest.to) return result(WAIT,'预计到达区间仅部分落入有效窗口，等待进一步观测。');
+ return result(MATCH,'身份、航次及泊位一致，预计到达区间落入回执有效窗口。');
+}
+function replay(c){
+ const history=[];
+ let previous=''; let open=false;
+ return ticks.map(t=>{
+  history.push(observation(c,t));
+  const frame=assess(c,history);
+  let action='';
+  if(frame.state===ALERT&&!open){ action='发出进港报告待核提醒';open=true; }
+  if(frame.state!==ALERT&&open){
+   action=frame.state===MATCH?'撤警 · 补充回执已匹配':frame.state===WAIT?'降级待核 · 保留提醒历史':'关闭入口提醒 · 转人工跟进';
+   open=false;
+  }
+  frame.action=action;
+  frame.changed=frame.state!==previous||!!action;
+  previous=frame.state;
+  return frame;
+ });
+}
+const runs=cases.map(replay);
+const tests=cases.map((c,i)=>{
+ const frames=runs[i];
+ const actual=frames.filter(f=>f.changed&&f.t>=60&&f.state!=='到达边界').map(f=>[f.t,f.state]);
+ const alerts=frames.filter(f=>f.action.startsWith('发出'));
+ const trueAlert=alerts.find(f=>c.truth&&f.t>=c.truth[0]&&f.t<c.truth[1]&&f.t<c.arrival);
+ const falseAlert=alerts.some(f=>!c.truth||f.t<c.truth[0]||f.t>=c.truth[1]||f.t>=c.arrival);
+ const ok=JSON.stringify(actual)===JSON.stringify(c.expected)&&(!c.truth||!!trueAlert)&&!falseAlert;
+ return {case:c.name,expected:c.expected,actual,ok,truth:c.truth||null,arrival:c.arrival??null,lead:trueAlert?c.arrival-trueAlert.t:null,falseAlert,miss:!!c.truth&&!trueAlert};
+});
+const metrics={cases:tests.length,passed:tests.filter(x=>x.ok).length,positive:tests.filter(x=>x.truth).length,correct:tests.filter(x=>x.lead!==null).length,falseAlerts:tests.filter(x=>x.falseAlert).length,misses:tests.filter(x=>x.miss).length};
+if(typeof document!=='undefined'){
+ const el=id=>document.getElementById(id);
+ const fmt=t=>t+' 秒';
+ const row=(body,values)=>{const tr=body.insertRow();values.forEach(v=>tr.insertCell().textContent=v);};
+ const seq=values=>values.map(([t,state])=>fmt(t)+' '+state).join(' → ');
+ cases.forEach((c,i)=>el('cases').add(new Option(c.name,i)));
+ tests.forEach(t=>row(el('checks'),[t.case,'预期 '+seq(t.expected)+' ／ 实际 '+seq(t.actual),t.ok?'通过':'失败',t.lead===null?'—':fmt(t.lead)]));
+ ['场景通过 '+metrics.passed+'/'+metrics.cases,'正确提前提醒 '+metrics.correct+'/'+metrics.positive,'误警航次 '+metrics.falseAlerts,'漏警航次 '+metrics.misses].forEach(label=>{const span=document.createElement('span');span.textContent=label;el('stats').append(span);});
+ let index=1, step=0, timer=null;
+ el('cases').value=index;
+ el('seek').max=ticks.length-1;
+ function render(){
+  const c=cases[index], f=runs[index][step], o=f.o;
+  el('seek').value=step;
+  el('clock').textContent='模拟时钟 '+fmt(f.t);
+  el('scenario').textContent=c.desc;
+  el('ship').textContent=o.id;
+  el('ship').style.left=Math.min(93,Math.max(7,89-o.distance/1200*78))+'%';
+  el('track').textContent=o.id+' · 候选 '+o.ids.join('／')+' · 距边界 '+o.distance+' m · 位置误差 ±'+o.error+' m';
+  el('eta').textContent=f.eta&&o.distance>0?'预计到达时刻 '+f.eta.join('–')+' 秒（模拟时钟）':'预计到达时刻 —';
+  el('status').textContent=f.state;
+  el('status').className='state'+(f.state===ALERT?' alert':'');
+  el('reason').textContent=f.reason;
+  el('action').textContent=f.action||(f.state===ALERT?'提醒仍有效':'');
+  el('evidence').textContent=RULE+' · 帧引用 '+o.frame+' · 候选航次 '+o.voyage+'／'+o.berth+(f.latest?' · 最新候选回执 '+f.latest.receipt:'');
+  el('source').textContent='模拟台账快照 '+fmt(f.updated)+' · 未到达当前时刻的版本不会参与判断';
+  el('reports').replaceChildren();
+  f.reports.forEach(r=>row(el('reports'),[r.type,[r.id,r.voyage,r.berth].join('／'),'V'+r.v+'／'+r.receipt,fmt(r.at),r.from+'–'+r.to+' 秒',r.status]));
+  if(!f.reports.length)row(el('reports'),['当前无可见记录','—','—','—','—','—']);
+  el('timeline').replaceChildren();
+  runs[index].slice(0,step+1).filter(x=>x.changed).forEach(x=>row(el('timeline'),[fmt(x.t),x.state,x.action||'—',x.reason]));
+  el('prev').disabled=step===0;
+  el('next').disabled=step===ticks.length-1;
+ }
+ function stop(){clearInterval(timer);timer=null;el('play').textContent='播放';}
+ el('cases').onchange=()=>{stop();index=Number(el('cases').value);step=0;render();};
+ el('seek').oninput=()=>{stop();step=Number(el('seek').value);render();};
+ el('prev').onclick=()=>{stop();step--;render();};
+ el('next').onclick=()=>{stop();step++;render();};
+ el('reset').onclick=()=>{stop();step=0;render();};
+ el('play').onclick=()=>{
+  if(timer){stop();return;}
+  if(step===ticks.length-1){step=0;render();}
+  el('play').textContent='暂停';
+  timer=setInterval(()=>{step++;render();if(step===ticks.length-1)stop();},950);
+ };
+ el('download').onclick=()=>{
+  const payload={source:'内置模拟数据',rule:RULE,metrics,tests,replays:cases.map((c,i)=>({scenario:c.name,frames:runs[i]}))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  const link=document.createElement('a'); link.href=url;link.download='航迹哨兵_技术2_模拟验收.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ };
+ render();
+}
+</script>
+</html>
