@@ -4,6 +4,8 @@
 
 ## 按分工取用
 
+下表对应 GitHub 首版附件。新打的本地包按[打包说明](../../README.md#打包整船跟踪成果)分为美工、文案、源码和验收四类。新版验收包的场景目录固定为 `outputs/ship-tracking/`。需要源码和模型权重一起运行时，可向武子恒取源码包。
+
 在[仓库交付附件](https://github.com/Nobita-H/harbor-sentinel/releases/tag/untagged-390d7ef51630ab93ce26)中选择一份压缩包即可。附件暂存在私有仓库的发布草稿中，需要仓库写入权限。若链接变更，可在 [Releases](https://github.com/Nobita-H/harbor-sentinel/releases) 中查找“12 月 5 日整船检测与航迹跟踪”。
 
 | 使用人 | 下载 | 内容 |

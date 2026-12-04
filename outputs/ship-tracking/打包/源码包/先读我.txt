@@ -1,0 +1,79 @@
+航迹哨兵　整船检测与航迹跟踪
+武子恒
+
+写计划书可以用这段
+
+我们在 Blender 中搭建了单船驶近和双船交会场景，编写了船体材质、海面反光和船浪效果的脚本。在 Gazebo 中，我们编写了船舶运动和相机采集插件，用固定视角记录两船航行和遮挡的过程。
+
+检测程序逐帧调用 YOLO11s 识别船舶，用 ByteTrack 给船舶分配编号。我们编写了视频处理、轨迹导出和带框回放程序，可以对照原片复查漏检和换号。当前结果来自仿真视频，编号只在同一片段、同一视角内有效，跨视角交接还没有验证。
+
+船模和部分纹理来自公开素材。YOLO11s 使用 Ultralytics 官方预训练权重，本次没有重新训练或微调。ByteTrack 使用 Ultralytics 自带的实现，无需另配权重。船浪用于画面展示，未经实船水动力验证。
+
+看项目代码
+
+src/ship_tracking/track.py                  整船检测、跟踪、画框和逐帧数据导出
+sim/ship_tracking/routes.py                  船舶航线
+sim/ship_tracking/blender/reference_scene.py 单船场景入口
+sim/ship_tracking/blender/blender_scene.py   双船场景入口
+sim/ship_tracking/gazebo/render.py           生成场景、编译插件、采集并编码视频
+sim/ship_tracking/gazebo/ship_paths.cc       控制船舶沿设定航线运动
+sim/ship_tracking/gazebo/capture_frames.cc   保存相机画面
+
+海面、船体和浪花的代码都在 blender 目录。看船驶过后泡沫如何漂移、消散，可以从 wake_flow.py 和 reference_wake.py 开始。
+
+查结果或重建场景
+
+docs/deliverables/ship-tracking-1205.md  有关键帧、漏检和换号记录。旁边的 ship-tracking 目录存放三组场景的逐帧表格和部分截图。
+sim/ship_tracking/README.md  有仿真环境、公开素材来源和重建命令。重建时需另装对应软件，首次准备船模和纹理需要联网。只重建场景时，先按说明准备环境，再跳到“从源码重建场景”。如果沿用下方 Linux 虚拟环境，先运行 .venv/bin/python -m pip install -r src/ship_tracking/requirements.txt 补齐仿真依赖。
+tests/  有轨迹记录和泡沫计算的检查程序。激活下方虚拟环境后，在解压目录运行 python -m unittest discover -s tests -v。
+
+包内附一段双船交会原片和 weights/yolo11s.pt，权重文件直接使用即可。需要打开现成的两个 .blend 工程或查看全部原片和回放时，请取《武子恒-整船跟踪-验收材料.zip》。
+
+只想复跑双船检测，按下面做
+
+先把整个压缩包解压到可写目录。用 Python 3.12，在能看到 run_demo.py 的目录打开终端。第一次装依赖要联网。电脑有 FFmpeg 时可以跳过安装 imageio-ffmpeg 的那一行。用 CPU 就能跑，无需安装 Blender 或 Gazebo。
+
+Windows（PowerShell）
+
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install imageio-ffmpeg
+.venv\Scripts\python.exe run_demo.py
+
+Linux（Bash）
+
+python3.12 -m venv .venv
+.venv/bin/python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install imageio-ffmpeg
+.venv/bin/python run_demo.py
+
+去哪里看结果
+
+打开 results/02_crossing_tracked.mp4。样例是 12 秒的 Blender 双船交会仿真，帧号从 0 开始。原运行中，拖轮在第 59 帧的编号是 02，第 72 帧仍部分可见，但没有检测框。第 88 帧恢复跟踪时，编号变成了 08。第 60 至 87 帧共 28 帧没有拖轮轨迹，不能把这些帧全部算作漏检。
+
+results/detections.csv        每帧检出的候选框和置信度
+results/tracks.csv            跟踪编号、框坐标和中心点
+results/frame-timeline.csv    每帧的检测数、轨迹数和编号
+
+再次运行会覆盖 results 中的同名结果。需要保留自己的实验时，先复制出来。不同平台或依赖版本可能影响检测结果及视频编码。
+
+复现其他片段
+
+run_demo.py 是打包时补的启动脚本，会先核对权重，再调用原程序。原程序也可以直接运行。下面这行使用系统 PATH 中的 ffmpeg，请在已安装依赖的 Python 环境运行。单船原片可从先前的文案包取得，放到 sample 文件夹。
+
+python src/ship_tracking/track.py sample/approach_raw.mp4 --weights weights/yolo11s.pt --image-size 1280 --source-label "BLENDER SIM" --output results-single
+
+检测输入尺寸参数为双船 960、单船 1280。检测置信度下限均为 0.10，跟踪高分阈值为 0.25。程序仅保留 boat 类。其他视频请按实际来源修改画面标签。
+
+来源
+
+项目代码 https://github.com/Nobita-H/harbor-sentinel/tree/0e1bcaeec9cc7c9ccba704d7d43ea4422553fb81/src/ship_tracking
+仿真源码 https://github.com/Nobita-H/harbor-sentinel/tree/0e1bcaeec9cc7c9ccba704d7d43ea4422553fb81/sim/ship_tracking
+模型原文件 https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11s.pt
+模型 SHA-256  85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5
+跟踪器源码 https://github.com/ultralytics/ultralytics/blob/v8.3.227/ultralytics/trackers/byte_tracker.py
+Ultralytics 许可原文见 licenses/Ultralytics-LICENSE.txt。仿真样例的素材来源见 sample 目录。
+
+本次运行环境为 Linux、Python 3.12.16、PyTorch 2.8.0 CPU、Ultralytics 8.3.227 和系统 FFmpeg 7.1.1。根目录 requirements.txt 用于跑检测，源码旁保留了仓库原依赖清单。
