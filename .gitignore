@@ -11,4 +11,21 @@ __pycache__/
 .cache/
 build/
 runs/
-outputs/
+# Keep generated files local. Only these packaging inputs belong in Git.
+**/outputs/*
+!/outputs/ship-tracking/
+/outputs/ship-tracking/*
+!/outputs/ship-tracking/打包/
+/outputs/ship-tracking/打包/*
+!/outputs/ship-tracking/打包/pack.py
+!/outputs/ship-tracking/打包/01-项目进展与验证文字.txt
+!/outputs/ship-tracking/打包/02-数据口径与来源.txt
+!/outputs/ship-tracking/打包/按分工发送.txt
+!/outputs/ship-tracking/打包/源码包/
+/outputs/ship-tracking/打包/源码包/*
+!/outputs/ship-tracking/打包/源码包/run_demo.py
+!/outputs/ship-tracking/打包/源码包/requirements.txt
+!/outputs/ship-tracking/打包/源码包/先读我.txt
+!/outputs/ship-tracking/打包/源码包/licenses/
+/outputs/ship-tracking/打包/源码包/licenses/*
+!/outputs/ship-tracking/打包/源码包/licenses/Ultralytics-LICENSE.txt

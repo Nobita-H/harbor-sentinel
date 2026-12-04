@@ -1,0 +1,26 @@
+数据口径与来源
+
+全部画面为 Blender 仿真。检测和轨迹来自在仿真原片上实际运行的 YOLO11s 和 ByteTrack。交会文件只收录 02_crossing_raw 片段。写计划书、做 PPT 或录屏时请保留“Blender 仿真”标识。
+
+同一片段按 clip、camera_id 和 frame_index 对齐原片、回放与数据。timestamp_s 是从视频开头算起的秒数。像素坐标以左上角为原点，向右为 x 正方向，向下为 y 正方向。中心点轨迹是图像坐标。还需相机标定和地理定位才能换算实际航路。
+
+detections.csv　每行一个检测候选框。detection_index 只区分本帧候选框。
+tracks.csv　每行一条当前帧输出的轨迹。track_id 是片内编号。confidence 为检测置信度。x_min、y_min、x_max、y_max 是框的四个边界，center_x、center_y 是中心坐标。
+frame-timeline.csv　每帧一行，保留候选框数量、轨迹数和编号。多个编号以竖线分隔。
+failure-events.csv　双船交会的代表帧和已有复查记录。完整漏检率需另做逐帧标注。
+仿真结果汇总.csv　供文案与美工共用。分母按片段列出，换号按事件列出。每项均附来源，避免把帧数写成船次或订单数。
+
+船模来自 tevy，许可为 CC0。
+https://tevy.dev/models/container-ship
+https://tevy.dev/models/tugboat
+
+港湾环境光来自 Poly Haven，许可为 CC0。
+https://polyhaven.com/a/simons_town_harbour
+
+单船场景的海面、浪花和尾流由 Blender 生成。构图参考 Wilfredo Rodríguez 的航拍照片。若另行引用该实拍照片，须注明作者、原作和 CC BY-SA 3.0 许可。
+https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_a_cargo_ship.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+双船交会场景的海面底色来自 Milandrial D 的公开照片，按 Pexels 许可裁切使用。
+https://www.pexels.com/photo/abstract-aerial-view-of-ocean-water-texture-30537410/
+https://www.pexels.com/license/

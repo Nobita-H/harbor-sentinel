@@ -2,7 +2,7 @@
 
 三组仿真分别用于单船航拍展示、双船交会复查和 Gazebo 工程验证。每组使用固定相机 CAM01，独立运行整船检测与跟踪。各场景只保留当前交付成果。[查看验收记录](../../docs/deliverables/ship-tracking-1205.md)
 
-| 相对 `outputs/12-05-ship-tracking/` 的目录 | 场景 | 原片规格 |
+| 相对 `outputs/ship-tracking/` 的目录 | 场景 | 原片规格 |
 | --- | --- | --- |
 | `blender-reference/` | 单船迎面航拍 | 1920 × 1080，24 帧/秒，192 帧 |
 | `blender-aerial/` | 集装箱船与拖轮相向交会 | 1920 × 1080，12 帧/秒，144 帧 |
@@ -20,12 +20,12 @@
 
 ## 从验收包原片复跑跟踪
 
-从[验收记录](../../docs/deliverables/ship-tracking-1205.md)下载并解压完整包。以下命令在 GitHub 仓库根目录的 Bash 中运行。准备 uv、curl 和 FFmpeg，将 `out` 指向解压后包含三个场景的目录。只用压缩包内的源码时，按包内 README 运行。
+本机已有三组原片时，直接在项目根目录运行。另行取得验收包时，解压到独立目录，在包含 `sim/` 和 `src/` 的根目录打开 Bash。若使用早期 GitHub 附件，将下方 `out` 改为解压后实际包含三个场景的目录。准备 uv、curl 和系统 FFmpeg。
 
-这些命令用 CPU 复跑检测，将结果另存到 `outputs/recheck/`。下载脚本校验权重的 SHA-256。
+先准备环境。已有可用的 Python 环境时，可以把 `tracking_python` 指向该解释器并跳过安装。复跑结果另存到 `outputs/tmp/recheck/`。下载脚本校验权重的 SHA-256。
 
 ```bash
-out=outputs/12-05-ship-tracking
+out=outputs/ship-tracking
 cache="$HOME/.cache/harbor-sentinel"
 tracking_python="$cache/python/bin/python"
 mkdir -p "$cache"
@@ -33,22 +33,32 @@ mkdir -p "$cache"
 uv pip install --python "$tracking_python" --index-url https://download.pytorch.org/whl/cpu \
   torch==2.8.0 torchvision==0.23.0
 uv pip install --python "$tracking_python" -r src/ship_tracking/requirements.txt
-"$tracking_python" sim/ship_tracking/prepare_assets.py --weights-only
 export YOLO_CONFIG_DIR="$cache/ultralytics"
-weights="$cache/weights/yolo11s.pt"
+weights="$PWD/weights/yolo11s.pt"
+if [ ! -f "$weights" ]; then
+  "$tracking_python" sim/ship_tracking/prepare_assets.py --weights-only
+  weights="$cache/weights/yolo11s.pt"
+fi
+```
+
+只重建场景时，跳到下一节。已有完整原片时，用下列命令复跑检测。
+
+```bash
 "$tracking_python" src/ship_tracking/track.py "$out/blender-reference/approach_raw.mp4" \
-  --weights "$weights" --image-size 1280 --source-label 'BLENDER SIM' --output outputs/recheck/blender-reference
+  --weights "$weights" --image-size 1280 --source-label 'BLENDER SIM' --output outputs/tmp/recheck/blender-reference
 "$tracking_python" src/ship_tracking/track.py "$out/blender-aerial/"0[12]_*_raw.mp4 \
-  --weights "$weights" --source-label 'BLENDER SIM' --output outputs/recheck/blender-aerial
+  --weights "$weights" --source-label 'BLENDER SIM' --output outputs/tmp/recheck/blender-aerial
 "$tracking_python" src/ship_tracking/track.py "$out/gazebo/"0[12]_*_raw.mp4 \
-  --weights "$weights" --output outputs/recheck/gazebo
+  --weights "$weights" --output outputs/tmp/recheck/gazebo
 ```
 
 每次运行会重写输出目录的三份 CSV。同一场景的多段原片需要一起传入。按片名和帧号核对 `frame-timeline.csv`，再对照候选框与轨迹。人工可见性记录保存在原验收目录的 `failure-events.csv`。
 
 ## 从源码重建场景
 
-以下步骤沿用上面的终端变量。为避免覆盖验收包，先将 `out` 改到新的目录，例如 `out=outputs/rebuild`。
+以下步骤沿用上面的终端变量。为避免覆盖验收包，先将 `out` 改到新的目录，例如 `out=outputs/tmp/rebuild`。
+
+只做 Gazebo 时，直接跳到最后一节。首次准备公开素材需要联网。
 
 从脚本重建 Blender 场景还需要 Blender 4.5 LTS、Node.js 20 和 [Khronos KTX 工具](https://github.com/KhronosGroup/KTX-Software/releases)。下列脚本将 tevy 的 GLB 压缩网格和 KTX2 贴图转换成普通网格与内嵌 PNG。若 `ktx` 不在 PATH 中，可用 `--ktx` 指定可执行文件。
 
@@ -92,6 +102,16 @@ ffmpeg -framerate 24 -start_number 1 -i "$ref/frames/frame_%04d.png" \
 
 相机从较低的角度观察两船交会，便于复查局部遮挡、漏检和换号。此场景的海面底色使用 Milandrial D 的 [Abstract Aerial View of Ocean Water Texture](https://www.pexels.com/photo/abstract-aerial-view-of-ocean-water-texture-30537410/)，按 [Pexels 许可](https://www.pexels.com/license/)裁切并降噪。反射、波纹和尾迹由 Blender 生成。
 
+只看一帧时可先渲染交会预览。Blender 第 73 帧对应原片第 72 帧。
+
+```bash
+blender -b --python-exit-code 1 -P sim/ship_tracking/blender/blender_scene.py -- crossing \
+  "$out/preview" --aerial-materials --ray-traced --seconds 12 \
+  --resolution-scale 50 --samples 2 --preview-frame 73
+```
+
+生成完整工程、原片和跟踪结果时运行以下命令。
+
 ```bash
 cross="$out/blender-aerial"
 mkdir -p "$cross"
@@ -113,13 +133,13 @@ fi
 
 ## Gazebo 工程基线
 
-使用 Gazebo Classic 11、C++17 编译器、`pkg-config` 和可用的 RGB 相机。将 `GAZEBO_PREFIX` 设置为本机安装目录。船模来自 [Grab3D 货船](https://grab3d.com/models/vehicles/cargo-ship/) 和 [Mint 集装箱船](https://mint.gg/free-3d-models/cargo-container-ship)，均为 CC0。OBJ 底色亮度按 Gazebo 的材质读取方式作了调整。
+使用 Gazebo Classic 11 及开发库、支持 C++17 的 g++、`pkg-config` 和可渲染虚拟相机画面的图形环境。将 `GAZEBO_PREFIX` 设置为包含 `bin/gzserver` 和 `lib/pkgconfig` 的安装目录。船模来自 [Grab3D 货船](https://grab3d.com/models/vehicles/cargo-ship/) 和 [Mint 集装箱船](https://mint.gg/free-3d-models/cargo-container-ship)，均为 CC0。OBJ 底色亮度按 Gazebo 的材质读取方式作了调整。
 
 ```bash
 "$tracking_python" sim/ship_tracking/prepare_assets.py
 gaz="$out/gazebo"
-python3 -m sim.ship_tracking.gazebo.render demo "$gaz/01_demo_raw.mp4" --gazebo "$GAZEBO_PREFIX"
-python3 -m sim.ship_tracking.gazebo.render crossing "$gaz/02_crossing_raw.mp4" --gazebo "$GAZEBO_PREFIX"
+"$tracking_python" -m sim.ship_tracking.gazebo.render demo "$gaz/01_demo_raw.mp4" --gazebo "$GAZEBO_PREFIX"
+"$tracking_python" -m sim.ship_tracking.gazebo.render crossing "$gaz/02_crossing_raw.mp4" --gazebo "$GAZEBO_PREFIX"
 "$tracking_python" src/ship_tracking/track.py "$gaz/01_demo_raw.mp4" "$gaz/02_crossing_raw.mp4" \
   --weights "$cache/weights/yolo11s.pt" --output "$gaz"
 ```
