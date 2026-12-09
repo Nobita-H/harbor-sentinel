@@ -1,0 +1,16 @@
+﻿scenario,policy,inspection_pass,inspection_total,patrol_pass,patrol_total,missed_patrol,reshoot_requested,reshoot_done,handoffs,travel,last_finish,all_done
+S01,nearest,4,4,2,2,,1,1,0,149,151,True
+S01,lookahead,3,4,2,2,,1,0,0,143,131,False
+S01,reserved,4,4,2,2,,1,1,0,149,151,True
+S02,nearest,4,4,2,3,P02,1,1,0,143,144,False
+S02,lookahead,3,4,3,3,,1,0,0,156,153,False
+S02,reserved,4,4,3,3,,1,1,0,173,187,True
+S03,nearest,4,4,2,3,P01,1,1,0,159,144,False
+S03,lookahead,3,4,3,3,,1,1,1,173,153,False
+S03,reserved,3,4,3,3,,1,1,0,164,187,False
+S04,nearest,3,4,3,3,,1,1,0,175,145,False
+S04,lookahead,3,4,3,3,,1,0,0,148,144,False
+S04,reserved,3,4,3,3,,1,1,0,145,145,False
+S05,nearest,3,4,1,3,P02;P03,1,0,0,101,115,False
+S05,lookahead,2,4,2,3,P01,1,0,0,130,136,False
+S05,reserved,2,4,2,3,P01,1,1,0,123,136,False

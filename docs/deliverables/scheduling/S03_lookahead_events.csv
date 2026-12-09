@@ -1,0 +1,18 @@
+﻿time,event,job,uav,reason
+0,dispatch,A01,U1,joint feasible future coverage
+0,dispatch,B01,U2,joint feasible future coverage
+42,complete,B01,U2,on time
+42,dispatch,P01,U2,joint feasible future coverage
+45,complete,A01,U1,on time
+45,dispatch,A02,U1,joint feasible future coverage
+55,feedback,A03,U1,glare
+74,complete,A02,U1,on time
+74,dispatch,P03,U1,joint feasible future coverage
+88,complete,P01,U2,on time
+88,handoff,A03,U2,joint feasible future coverage; cross-UAV reshoot from U1
+88,dispatch,A03,U2,joint feasible future coverage; cross-UAV reshoot from U1
+116,complete,P03,U1,on time
+116,dispatch,P02,U1,joint feasible future coverage
+131,complete,A03,U2,on time
+153,complete,P02,U1,on time
+153,unserved,B02,,no feasible remaining assignment
