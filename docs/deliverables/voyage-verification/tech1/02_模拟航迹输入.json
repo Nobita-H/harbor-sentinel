@@ -1,0 +1,1039 @@
+{
+  "schema_version": "1.0",
+  "dataset": "track_input",
+  "data_source": "simulation",
+  "rule": "SIM-IN-01 v1",
+  "time_unit": "s",
+  "cases": [
+    {
+      "case_id": "SIM-01",
+      "case_name": "A 船 · 有效报告",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 1200,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 1050,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 900,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 750,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 600,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 450,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 300,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 150,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-A",
+          "identity_candidates": [
+            "A"
+          ],
+          "voyage_id": "V-101",
+          "berth_id": "A1",
+          "distance_to_boundary_m": 0,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/A/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-02",
+      "case_name": "B 船 · 报告变更与撤警",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1200,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1050,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 900,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 750,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 600,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 450,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 300,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 150,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 0,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-03",
+      "case_name": "B 船 · 应报未匹配",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1200,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1050,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 900,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 750,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 600,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 450,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 300,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 150,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 0,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-04",
+      "case_name": "B 船 · 数据源滞后",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1200,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1050,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 900,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 750,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 600,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 450,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 300,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 150,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 0,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-05",
+      "case_name": "B 船 · 双船交会身份歧义",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B",
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1200,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B",
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1050,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B",
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 900,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B",
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 750,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 600,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 450,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 300,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 150,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 0,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-06",
+      "case_name": "C 船 · 仅过境",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 530,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 590,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 650,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 710,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 770,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 830,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 890,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 950,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-C",
+          "identity_candidates": [
+            "C"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1010,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/C/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-07",
+      "case_name": "B 船 · 证据恢复后提醒",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1200,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1050,
+          "position_error_m": 160,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 900,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 750,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 600,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 450,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 300,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 150,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 0,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-08",
+      "case_name": "B 船 · 报告窗口不符",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1200,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1050,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 900,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 750,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 600,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 450,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 300,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 150,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 0,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    },
+    {
+      "case_id": "SIM-09",
+      "case_name": "B 船 · 适用性待核",
+      "frames": [
+        {
+          "time_s": 0,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1200,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/000"
+        },
+        {
+          "time_s": 30,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 1050,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/030"
+        },
+        {
+          "time_s": 60,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 900,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/060"
+        },
+        {
+          "time_s": 90,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 750,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/090"
+        },
+        {
+          "time_s": 120,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 600,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/120"
+        },
+        {
+          "time_s": 150,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 450,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/150"
+        },
+        {
+          "time_s": 180,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 300,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/180"
+        },
+        {
+          "time_s": 210,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 150,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/210"
+        },
+        {
+          "time_s": 240,
+          "track_id": "临时-B",
+          "identity_candidates": [
+            "B"
+          ],
+          "voyage_id": "V-102",
+          "berth_id": "B2",
+          "distance_to_boundary_m": 0,
+          "position_error_m": 20,
+          "source_frame_ref": "SIM/B/240"
+        }
+      ]
+    }
+  ]
+}
